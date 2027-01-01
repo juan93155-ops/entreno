@@ -1,0 +1,6 @@
+{
+  "name": "app-entreno",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test \"tests/unit/*.test.js\"", "start": "node scripts/serve.mjs" }
+}

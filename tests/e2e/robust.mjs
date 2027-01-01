@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { withApp, setup, settled } from './helpers.mjs';
+
+const button = (p, name) => p.getByRole('button', { name, exact: true });
+const see = (p, text) => p.getByText(text, { exact: false }).first().waitFor();
+const logSet = async (p, n) => {
+  await p.locator('[data-key=amount]').fill('10');
+  await button(p, 'Guardar serie').click();
+  await p.waitForFunction((k) => document.querySelectorAll('.sets li').length === k, n);
+};
+const read = (p) => settled(p).then(() => p.evaluate(() => new Promise((ok) => { const r = indexedDB.open('entreno'); r.onsuccess = () => { const g = r.result.transaction('state').objectStore('state').get('current'); g.onsuccess = () => { r.result.close(); ok(g.result); }; }; })));
+const show = (p) => p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+
+const cases = {
+  async 'si compartir falla, descarga el respaldo'({ open }) {
+    const p = await open('2027-01-04', { hasTouch: true, isMobile: true });
+    await setup(p);
+    await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async () => { throw new DOMException('no', window.fail); }; });
+    await button(p, 'Ajustes').click();
+    await p.evaluate(() => { window.fail = 'AbortError'; });
+    await button(p, 'Guardar respaldo').click();
+    await see(p, 'Guarda tu historial en un archivo'); // cancelar no cuenta como respaldo
+    await p.evaluate(() => { window.fail = 'NotAllowedError'; });
+    await Promise.all([p.waitForEvent('download'), button(p, 'Guardar respaldo').click()]);
+    await see(p, 'Último respaldo');
+  },
+  async 'recupera la conexión perdida y avisa si no puede guardar'({ open }) {
+    const p = await open('2027-01-04');
+    await p.evaluate(() => {
+      const real = IDBDatabase.prototype.transaction;
+      window.mode = null;
+      IDBDatabase.prototype.transaction = function transaction(...a) {
+        if (window.mode === 'drop') { window.mode = null; this.close(); }
+        if (window.mode === 'dead') throw new DOMException('cerrada', 'InvalidStateError');
+        return real.apply(this, a);
+      };
+    });
+    await setup(p);
+    await button(p, 'Empezar').click();
+    await p.evaluate(() => { window.mode = 'drop'; });
+    await logSet(p, 1);
+    assert.equal((await read(p)).active.items[0].sets.length, 1);
+    await p.evaluate(() => { window.mode = 'dead'; });
+    await p.locator('[data-key=amount]').fill('10');
+    await button(p, 'Guardar serie').click();
+    await see(p, 'No se pudo guardar');
+    assert.equal(await p.locator('.sets li').count(), 1);
+  },
+  async 'dos ventanas abiertas no se pisan'({ open, url }) {
+    const a = await open('2027-01-04');
+    await setup(a);
+    const b = await a.context().newPage();
+    await b.clock.install({ time: new Date('2027-01-04T12:00:00-08:00') });
+    await b.goto(url);
+    await button(b, 'Empezar').click();
+    await logSet(b, 1);
+    await a.getByLabel('Agua en vez de refresco').click();
+    await see(a, 'otra ventana');
+    await see(a, 'Llevas 1 serie guardada');
+    assert.equal((await read(a)).active.items[0].sets.length, 1);
+    await a.getByLabel('Agua en vez de refresco').check();
+    await show(b);
+    await logSet(b, 2);
+    assert.deepEqual((await read(b)).foodLog['2027-01-04'], ['agua']);
+  },
+  async 'tras descartar se empieza por el primer ejercicio'({ open }) {
+    const p = await open('2027-01-04');
+    await setup(p);
+    await button(p, 'Empezar').click();
+    await button(p, 'Siguiente').click();
+    await button(p, 'Siguiente').click();
+    p.once('dialog', (d) => d.accept());
+    await button(p, 'Descartar entreno').click();
+    await button(p, 'Empezar').click();
+    await see(p, 'ejercicio 1 de 4');
+  },
+  async 'el peso corporal usa la fecha en que se guarda'({ open }) {
+    const p = await open('2027-01-10');
+    await setup(p);
+    await button(p, 'Progreso').click();
+    const save = async (v) => { await p.getByLabel('Tu peso', { exact: false }).fill(v); await button(p, 'Guardar peso').click(); await see(p, `${v} kg`); };
+    await save('80');
+    await p.clock.setSystemTime(new Date('2027-01-12T12:00:00-08:00'));
+    await save('79');
+    assert.deepEqual((await read(p)).bodyWeights, [{ date: '2027-01-10', kg: 80 }, { date: '2027-01-12', kg: 79 }]);
+  },
+  async 'editar un texto no se come el siguiente toque'({ open }) {
+    const p = await open('2027-01-04');
+    await setup(p);
+    await button(p, 'Ajustes').click();
+    await p.getByLabel('Meta 1', { exact: true }).fill('Verdura');
+    await button(p, 'Añadir meta').click();
+    await p.getByLabel('Meta 4', { exact: true }).waitFor();
+    assert.equal(await p.getByLabel('Meta 1', { exact: true }).inputValue(), 'Verdura');
+    await p.getByLabel('Meta 2', { exact: true }).fill('Fruta');
+    await button(p, 'Hoy').click();
+    await see(p, 'Verdura');
+    await see(p, 'Fruta');
+  },
+  async 'un entreno adelantado termina en «Hecho por hoy»'({ open }) {
+    const p = await open('2027-01-05');
+    await setup(p);
+    await button(p, 'Adelantar pesas A').click();
+    await button(p, 'Empezar').click();
+    await logSet(p, 1);
+    for (let i = 0; i < 3; i += 1) await button(p, 'Siguiente').click();
+    await button(p, 'Terminar entreno').click();
+    await p.getByRole('heading', { name: 'Hecho por hoy' }).waitFor();
+  },
+};
+
+await withApp(async (app) => {
+  const results = await Promise.allSettled(Object.values(cases).map((run) => run(app)));
+  const failed = Object.keys(cases).filter((_, i) => results[i].status === 'rejected');
+  results.forEach((r) => r.reason && console.error(r.reason.message.split('\n')[0]));
+  assert.deepEqual(failed, []);
+});

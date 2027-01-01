@@ -1,0 +1,86 @@
+import { modeOf, isBarbell } from './catalog.js';
+import { toKg, fromKg } from './units.js';
+
+const SETS = 3;
+const REST_DAYS = 21;
+const BIG_LIFTS = new Set(['barbell-squat', 'barbell-romanian-deadlift']);
+
+const daysBetween = (a, b) => (Date.parse(b) - Date.parse(a)) / 86400000;
+const best = (sets) => sets.map((s) => s.amount).sort((a, b) => b - a).slice(0, SETS);
+const total = (sets) => best(sets).reduce((sum, n) => sum + n, 0);
+const allReach = (sets, amount) => sets.filter((s) => s.amount >= amount).length >= SETS;
+
+// Series de un ejercicio en cada sesión completa, de la más antigua a la más reciente.
+export const historyOf = (slug, sessions) => sessions
+  .filter((s) => s.kind === 'full')
+  .map((s) => ({ date: s.date, sets: s.items.flatMap((i) => i.sets).filter((x) => x.slug === slug) }))
+  .filter((h) => h.sets.length > 0);
+
+export const defaultIncrement = (slug, unit) =>
+  toKg((BIG_LIFTS.has(slug) ? 2 : 1) * (unit === 'lb' ? 5 : 2.5), unit);
+
+// Mayor peso que se puede cargar sin pasar de `kg`, sin bajar de la barra vacía.
+const loadable = (kg, slug, unit) => {
+  const step = unit === 'lb' ? 5 : 2.5;
+  const floor = isBarbell(slug) ? (unit === 'lb' ? 45 : 20) : step;
+  return toKg(Math.max(Math.floor(kg / toKg(1, unit) / step + 1e-9) * step, floor), unit);
+};
+
+const reduce = (kg, slug, unit) => Math.min(kg, loadable(kg * 0.9, slug, unit));
+
+// Un peso anotado en la otra unidad puede no existir en esta: se ajusta al disco más cercano por debajo.
+const inUnit = (kg, slug, unit) => (Math.abs(toKg(fromKg(kg, unit), unit) - kg) < 0.01 ? kg : loadable(kg, slug, unit));
+
+// El mayor peso con tres series; si no hay, el de la última serie.
+const workingWeight = (sets) => {
+  const solid = sets.map((s) => s.weightKg).filter((kg) => sets.filter((s) => Math.abs(s.weightKg - kg) < 0.01).length >= SETS);
+  return solid.length ? Math.max(...solid) : sets.at(-1).weightKg;
+};
+
+const isStalled = (history) => {
+  const last = history.slice(-3);
+  if (last.length < 3 || last.some((h) => h.sets.length < SETS)) return false;
+  const weight = workingWeight(last[2].sets);
+  if (last.some((h) => Math.abs(workingWeight(h.sets) - weight) > 0.01)) return false;
+  return Math.max(total(last[1].sets), total(last[2].sets)) <= total(last[0].sets);
+};
+
+const prescribeWeight = (slug, history, { today, unit, increments }) => {
+  if (!history.length) return { weightKg: isBarbell(slug) ? toKg(unit === 'lb' ? 45 : 20, unit) : null, reason: 'first' };
+  const { date, sets } = history.at(-1);
+  const done = workingWeight(sets);
+  const kg = inUnit(done, slug, unit);
+  const lower = (reason) => {
+    const weightKg = reduce(kg, slug, unit);
+    return { weightKg, reason: weightKg < kg - 0.01 ? reason : 'same' };
+  };
+  if (daysBetween(date, today) > REST_DAYS) return lower('return');
+  if (allReach(sets.filter((s) => s.weightKg >= done - 0.01), 12)) {
+    const step = increments[slug] === undefined ? defaultIncrement(slug, unit) : toKg(fromKg(increments[slug], unit) || 0.5, unit);
+    return { weightKg: kg + step, reason: 'up' };
+  }
+  if (isStalled(history)) return lower('stall');
+  return { weightKg: kg, reason: 'same' };
+};
+
+// Recorre el historial: el objetivo sube solo cuando tres series lo alcanzan, y nunca baja.
+const prescribeTime = (history) => {
+  let target = 20;
+  let reason = history.length ? 'same' : 'first';
+  for (const { sets } of history) {
+    const completed = allReach(sets, target);
+    const next = completed ? Math.min(60, Math.floor(best(sets).at(-1) / 5) * 5 + 5) : target;
+    reason = next > target ? 'up' : 'same';
+    target = next;
+  }
+  return { min: target, max: target, reason };
+};
+
+export const prescribe = (slug, sessions, options) => {
+  const mode = modeOf(slug);
+  const history = historyOf(slug, sessions);
+  if (mode === 'weight') return { mode, sets: SETS, min: 8, max: 12, ...prescribeWeight(slug, history, options) };
+  if (mode === 'time') return { mode, sets: SETS, weightKg: null, ...prescribeTime(history) };
+  const reason = !history.length ? 'first' : allReach(history.at(-1).sets, 20) ? 'harder' : 'same';
+  return { mode, sets: SETS, min: 8, max: 20, weightKg: null, reason };
+};
