@@ -1,4 +1,5 @@
 import { store } from './store.js';
+import { startUpdates } from './updates.js';
 import { localDate } from './core/state.js';
 import { el, toast } from './ui/dom.js';
 import * as welcome from './ui/welcome.js';
@@ -29,6 +30,7 @@ const paint = () => {
   if (key) root.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
 };
 
+let updates;
 let saved; // último historial que sí quedó guardado
 let queue = Promise.resolve();
 let pending = 0;
@@ -63,10 +65,14 @@ const navigate = (id) => {
   screen = id;
   paint();
   scrollTo(0, 0);
+  if (id === 'today') updates.home();
 };
 
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden || !state || pending) return;
+  const writing = [...root.querySelectorAll('input[type=text]')].some((i) => i.value);
+  if (screen === 'today' && state.settings.setupDone && !writing) updates.home();
+  updates.resume();
   if (await store.isStale().catch(() => false)) {
     state = saved = await store.load();
     paint();
@@ -76,4 +82,4 @@ document.addEventListener('visibilitychange', async () => {
 const exercises = await fetch('data/exercises.json').then((r) => r.json());
 state = saved = await store.load();
 paint();
-navigator.serviceWorker?.register('sw.js');
+updates = startUpdates(() => pending > 0 || screen === 'workout');

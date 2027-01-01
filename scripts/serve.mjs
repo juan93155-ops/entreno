@@ -11,7 +11,8 @@ export const serve = (port = 4173) => new Promise((resolve) => {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
     try {
       const file = join(ROOT, path === '/' ? 'index.html' : path);
-      const body = await readFile(file);
+      const raw = await readFile(file);
+      const body = server.edit ? server.edit(path, raw) : raw; // las pruebas simulan así una versión nueva
       res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(body);
     } catch { res.writeHead(404).end(); }
   }).listen(port, '127.0.0.1', () => resolve(server));

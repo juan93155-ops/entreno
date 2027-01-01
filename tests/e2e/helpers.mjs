@@ -24,7 +24,12 @@ export async function withApp(fn) {
     return page;
   };
   try {
-    await fn({ open, url });
+    // Publica una versión nueva: cambia el número de la app y el título de la página.
+    const release = (n) => {
+      server.edit = (path, body) => (path === '/sw.js' ? String(body).replace(/entreno-\d+/, `entreno-prueba${n}`)
+        : path === '/' ? String(body).replace('<title>Entreno<', `<title>Entreno ${n}<`) : body);
+    };
+    await fn({ open, url, release });
     assert.deepEqual(errors, [], 'errores en la consola');
     console.log('PASS');
   } catch (e) {
