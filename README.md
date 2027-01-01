@@ -20,7 +20,7 @@ Hace falta que la carpeta `app/` esté en una dirección web segura (https). **N
 ## Cargar los videos
 1. Pasa `private/videos-entreno.json` a tu teléfono.
 2. Abre la app **desde su icono**, ya instalada (en iPhone, lo que registres en Safari no aparece en la app instalada), y ve a Ajustes > Cargar videos.
-3. Elige el archivo. Solo se hace una vez.
+3. Elige el archivo. Solo hay que repetirlo si la app añade ejercicios.
 
 Los videos son de MoveKit y solo se permiten para uso privado: no los publiques ni compartas.
 

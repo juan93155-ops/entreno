@@ -54,7 +54,7 @@ await withApp(async ({ open }) => {
     assert.equal(type, i % 2 ? 'Pull' : 'Push');
     if (i % 2 === 0) bench.push(targets['Press de banca con barra'].match(/con (.*) kg/)[1]);
   }
-  assert.deepEqual(bench, ['20', '22,5', '25']);
+  assert.deepEqual(bench, ['20', '25', '30']);
 
   // Una semana de bandas: no toca el progreso del gimnasio.
   await train('2027-01-18', 'band', 20);
@@ -63,7 +63,7 @@ await withApp(async ({ open }) => {
 
   // De vuelta al gimnasio retoma y sube; tras un parón largo, baja un poco.
   const back = await train('2027-01-22', 'gym', 10);
-  assert.match(back.targets['Press de banca con barra'], /con 27,5 kg/);
+  assert.match(back.targets['Press de banca con barra'], /con 40 kg/);
   const later = await train('2027-03-01', 'gym', 10);
   assert.equal(later.type, 'Pull');
   assert.match(later.targets['Jalón al pecho'], /con 30 kg/); // última vez 35 kg, menos 10 %

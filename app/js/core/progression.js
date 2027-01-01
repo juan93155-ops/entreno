@@ -1,4 +1,4 @@
-import { modeOf, isBarbell } from './catalog.js';
+import { modeOf, isBarbell, isHeavy } from './catalog.js';
 import { toKg, fromKg } from './units.js';
 
 const SETS = 3;
@@ -45,7 +45,38 @@ const isStalled = (history) => {
   return Math.max(total(last[1].sets), total(last[2].sets)) <= total(last[0].sets);
 };
 
-const prescribeWeight = (slug, history, { today, unit, increments }) => {
+const HEAVY_RANGE = { min: 4, max: 6 };
+const RANGE = { min: 8, max: 12 };
+const FAR = 3; // repeticiones de más con las que el peso ya se queda muy corto
+
+const stepFor = (slug, { unit, increments }) =>
+  (increments[slug] === undefined ? defaultIncrement(slug, unit) : toKg(fromKg(increments[slug], unit) || 0.5, unit));
+
+// Peso aproximado para hacer `target` repeticiones sabiendo que con `kg` salieron `amount`.
+const fit = (kg, amount, target) => kg * (30 + amount) / (30 + target);
+
+const raise = (kg, amount, { max }, slug, options, limit) => {
+  const small = kg + stepFor(slug, options);
+  if (amount < max + FAR || options.increments[slug] !== undefined) return small;
+  return Math.max(small, loadable(Math.min(fit(kg, amount, max), kg * limit), slug, options.unit));
+};
+
+const ease = (kg, amount, { min, max }, slug, unit) =>
+  Math.min(reduce(kg, slug, unit), loadable(fit(kg, amount, (min + max) / 2), slug, unit));
+
+// Qué peso poner en la siguiente serie según cómo salió la anterior.
+export const nextSet = (plan, { slug, weightKg, amount }, options) => {
+  if (amount > plan.max) return { weightKg: raise(weightKg, amount, plan, slug, options, 1.2), hint: 'up' };
+  const lower = amount < plan.min ? ease(weightKg, amount, plan, slug, options.unit) : weightKg;
+  return lower < weightKg - 0.01 ? { weightKg: lower, hint: 'down' } : { weightKg, hint: 'keep' };
+};
+
+// Series ligeras para llegar al peso del día. No se anotan.
+export const warmup = (slug, plan, kg, unit) => (plan.max === HEAVY_RANGE.max ? [[0.5, 8], [0.75, 4]] : [[0.5, 8]])
+  .map(([part, amount]) => ({ weightKg: loadable(kg * part, slug, unit), amount }))
+  .filter((s, i, all) => s.weightKg < kg - 0.01 && (i === 0 || s.weightKg > all[i - 1].weightKg + 0.01));
+
+const prescribeWeight = (slug, history, range, { today, unit, increments }) => {
   if (!history.length) return { weightKg: isBarbell(slug) ? toKg(unit === 'lb' ? 45 : 20, unit) : null, reason: 'first' };
   const { date, sets } = history.at(-1);
   const done = workingWeight(sets);
@@ -55,9 +86,11 @@ const prescribeWeight = (slug, history, { today, unit, increments }) => {
     return { weightKg, reason: weightKg < kg - 0.01 ? reason : 'same' };
   };
   if (daysBetween(date, today) > REST_DAYS) return lower('return');
-  if (allReach(sets.filter((s) => s.weightKg >= done - 0.01), 12)) {
-    const step = increments[slug] === undefined ? defaultIncrement(slug, unit) : toKg(fromKg(increments[slug], unit) || 0.5, unit);
-    return { weightKg: kg + step, reason: 'up' };
+  const working = sets.filter((s) => s.weightKg >= done - 0.01);
+  if (allReach(working, range.max)) return { weightKg: raise(kg, best(working).at(-1), range, slug, { unit, increments }, 1.1), reason: 'up' };
+  if (best(working)[0] < range.min) {
+    const weightKg = ease(kg, best(working)[0], range, slug, unit);
+    return { weightKg, reason: weightKg < kg - 0.01 ? 'heavy' : 'same' };
   }
   if (isStalled(history)) return lower('stall');
   return { weightKg: kg, reason: 'same' };
@@ -79,7 +112,10 @@ const prescribeTime = (history) => {
 export const prescribe = (slug, sessions, options) => {
   const mode = modeOf(slug);
   const history = historyOf(slug, sessions);
-  if (mode === 'weight') return { mode, sets: SETS, min: 8, max: 12, ...prescribeWeight(slug, history, options) };
+  if (mode === 'weight') {
+    const range = isHeavy(slug) && !options.injury ? HEAVY_RANGE : RANGE;
+    return { mode, sets: SETS, ...range, ...prescribeWeight(slug, history, range, options) };
+  }
   if (mode === 'time') return { mode, sets: SETS, weightKg: null, ...prescribeTime(history) };
   const reason = !history.length ? 'first' : allReach(history.at(-1).sets, 20) ? 'harder' : 'same';
   return { mode, sets: SETS, min: 8, max: 20, weightKg: null, reason };

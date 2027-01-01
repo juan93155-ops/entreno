@@ -1,5 +1,5 @@
 // Al cambiar cualquier archivo de la app, sube este número.
-const CACHE = 'entreno-2';
+const CACHE = 'entreno-3';
 const FILES = [
   './', 'styles.css', 'manifest.webmanifest', 'data/exercises.json',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',

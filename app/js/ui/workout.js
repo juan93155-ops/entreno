@@ -1,19 +1,20 @@
 import { el, equipmentSelect, number, MEDICAL, PAIN, TYPE_NAMES } from './dom.js';
-import { isBarbell, optionsFor, softOf, needsBench } from '../core/catalog.js';
-import { prescribe } from '../core/progression.js';
+import { isBarbell, isHeavy, optionsFor, softOf, needsBench } from '../core/catalog.js';
+import { prescribe, nextSet, warmup } from '../core/progression.js';
 import { parseNumber, toKg, fromKg } from '../core/units.js';
 import { setItemEquipment, swapExercise, setSoft, logSet, undoSet, finishSession, discardSession } from '../core/session.js';
 
-const REST_MS = 120000;
+const restMs = (plan) => (plan.mode === 'weight' && plan.max === 6 ? 180000 : 120000);
 const view = { id: null, index: 0, extra: false, restEnds: null };
 const urls = new Map();
 let ticking;
 
 const WHY = {
   weight: {
-    first: 'Primera vez: elige un peso con el que te quedarían unas 3 repeticiones más.',
+    first: 'Primera vez: hoy buscamos tu peso. Anota la serie y la app te dirá si subir o bajar.',
     same: 'Mismo peso. Intenta sumar alguna repetición.',
     up: 'La última vez completaste todo, así que hoy sube el peso.',
+    heavy: 'La última vez pesaba demasiado para estas repeticiones, así que hoy baja.',
     stall: 'Bajamos un poco el peso para retomar impulso.',
     return: 'Hace más de tres semanas de este ejercicio. Vuelve con algo menos de peso.',
   },
@@ -66,13 +67,39 @@ const media = (slug, steps, store) => {
   return box;
 };
 
+const HINTS = {
+  keep: () => 'Buen peso: usa el mismo.',
+  up: (plan, kg) => `Hiciste más de ${plan.max}: para la siguiente serie sube a ${kg}.`,
+  down: (plan, kg) => `No llegaste a ${plan.min}: para la siguiente serie baja a ${kg}.`,
+};
+
+const weightHelp = (plan, slug) => {
+  const how = isBarbell(slug) ? 'Anota el total, con la barra incluida. Muchas barras de gimnasio pesan 20 kg (45 lb).' : 'Anota lo que marca la máquina o una sola mancuerna.';
+  return el('details', { open: plan.reason === 'first' }, el('summary', {}, '¿Qué peso uso?'),
+    el('ol', {},
+      el('li', {}, `Empieza ligero y haz entre ${plan.min} y ${plan.max} repeticiones con buena técnica.`),
+      el('li', {}, 'Para cuando sientas que solo podrías hacer 1 o 2 más.'),
+      el('li', {}, `Si no llegas a ${plan.min}, es mucho peso. Si pasas de ${plan.max}, es poco.`),
+      el('li', {}, `Usa el mismo peso en las 3 series. Cuando hagas ${plan.max} en las tres, la próxima vez la app te lo sube.`)),
+    el('p', { class: 'muted small' }, how),
+    isHeavy(slug) && plan.max === 6 && el('p', { class: 'muted small' }, 'Con barra, usa los seguros o pide ayuda a alguien.'));
+};
+
+const warmupList = (slug, plan, kg, unit) => {
+  const list = kg === null || plan.reason === 'first' ? [] : warmup(slug, plan, kg, unit);
+  if (!list.length) return null;
+  return el('div', {}, el('strong', {}, 'Primero, sube poco a poco (no se anota)'),
+    el('ul', { class: 'muted' }, list.map((s) => el('li', {}, `${number(fromKg(s.weightKg, unit))} ${unit} × ${s.amount} repeticiones`))));
+};
+
 const PER_SIDE = new Set(['single-leg-glute-bridge', 'cable-low-single-arm-lateral-raise', 'dumbbell-single-arm-row', 'bayesian-curl', 'dumbbell-goblet-reverse-lunge', 'single-leg-standing-calf-raise', 'bodyweight-reverse-lunge', 'dead-bug']);
 
 const setForm = ({ state, update, exercises }, item, plan) => {
   const { unit } = state.settings;
   const weighted = plan.mode === 'weight';
   const previous = item.sets.filter((s) => s.slug === item.slug).at(-1);
-  const kg = previous?.weightKg ?? plan.weightKg;
+  const advice = weighted && previous ? nextSet(plan, previous, { unit, increments: state.increments }) : null;
+  const kg = advice?.weightKg ?? plan.weightKg;
   const weight = el('input', { type: 'text', inputMode: 'decimal', autocomplete: 'off', value: kg === null ? '' : number(fromKg(kg, unit)) });
   const amount = el('input', { type: 'text', inputMode: 'numeric', autocomplete: 'off', 'data-key': 'amount' });
   const error = el('p', { class: 'error', role: 'alert' });
@@ -86,13 +113,15 @@ const setForm = ({ state, update, exercises }, item, plan) => {
       if (bad) { error.textContent = 'Escribe un número válido en cada casilla.'; bad.focus(); return; }
       // Si no tocó el peso sugerido, se guarda exacto y no redondeado.
       const exact = kg !== null && weight.value === number(fromKg(kg, unit)) ? kg : toKg(load, unit);
-      view.restEnds = state.active.kind === 'full' ? Date.now() + REST_MS : null;
+      view.restEnds = state.active.kind === 'full' ? Date.now() + restMs(plan) : null;
       view.extra = false;
       update(logSet(state, view.index, { weightKg: weighted ? exact : null, amount: done }));
     },
   },
+  el('h2', {}, item.sets.length < 3 && state.active.kind === 'full' ? `Serie ${item.sets.length + 1} de 3` : `Serie ${item.sets.length + 1}`),
+  advice && el('p', { class: 'hint', role: 'status' }, HINTS[advice.hint](plan, `${number(fromKg(kg, unit))} ${unit}`)),
   weighted && el('label', {}, el('span', {}, weightLabel(item.slug, unit, exercises[item.slug].pair)), weight),
-  el('label', {}, el('span', {}, plan.mode === 'time' ? 'Segundos' : PER_SIDE.has(item.slug) ? 'Repeticiones por lado' : 'Repeticiones'), amount),
+  el('label', {}, el('span', {}, plan.mode === 'time' ? 'Segundos que aguantaste' : PER_SIDE.has(item.slug) ? 'Repeticiones que hiciste por lado' : 'Repeticiones que hiciste'), amount),
   error,
   el('button', { class: 'primary', type: 'submit' }, 'Guardar serie'));
 };
@@ -109,7 +138,7 @@ export const render = (root, ctx) => {
     Object.assign(view, { id: active.id, index: pending < 0 ? active.items.length - 1 : pending, extra: false, restEnds: null });
   }
   const item = active.items[view.index];
-  const plan = prescribe(item.slug, state.sessions, { today: active.date, unit: settings.unit, increments: state.increments });
+  const plan = prescribe(item.slug, state.sessions, { today: active.date, unit: settings.unit, increments: state.increments, injury: settings.injury });
   const info = exercises[item.slug];
   const taken = active.items.filter((_, i) => i !== view.index).map((i) => i.slug);
   const possible = optionsFor(item.muscle, item.equipment, state.favorites[item.muscle]).filter((slug) => !taken.includes(slug));
@@ -123,7 +152,7 @@ export const render = (root, ctx) => {
   };
 
   const range = plan.mode === 'time' ? `${plan.max} segundos` : `${plan.min} a ${plan.max} repeticiones`;
-  const load = plan.weightKg === null ? '' : ` con ${number(fromKg(plan.weightKg, settings.unit))} ${settings.unit}`;
+  const load = plan.weightKg === null ? '' : `${plan.reason === 'first' ? ', empezando' : ''} con ${number(fromKg(plan.weightKg, settings.unit))} ${settings.unit}`;
   const steps = el('details', { open: true }, el('summary', {}, 'Cómo se hace'), el('ol', {}, info.instructions.map((t) => el('li', {}, t))));
   const next = last
     ? el('button', { class: complete ? 'primary' : '', onclick: finish }, 'Terminar entreno')
@@ -138,11 +167,14 @@ export const render = (root, ctx) => {
     el('section', { class: 'card' },
       el('p', { class: 'target' }, `${wanted} ${wanted === 1 ? 'serie' : 'series'} de ${range}${load}`),
       el('p', { class: 'muted' }, WHY[plan.mode][plan.reason]),
+      !item.sets.length && plan.mode === 'weight' && (plan.max === 6 || active.items.findIndex((i) => i.muscle === item.muscle) === view.index)
+        && warmupList(item.slug, plan, plan.weightKg, settings.unit),
       item.sets.length > 0 && el('ol', { class: 'sets' }, item.sets.map((s) => {
         const mode = s.slug === 'front-plank' ? 'time' : 'reps';
         return el('li', {}, `${s.slug === item.slug ? '' : `${exercises[s.slug].name}: `}${describeSet(s, mode, settings.unit)}`);
       })),
       complete ? el('p', { class: 'complete' }, 'Ejercicio completo') : setForm(ctx, item, plan),
+      plan.mode === 'weight' && !complete && weightHelp(plan, item.slug),
       view.restEnds && !(complete && last) && restTimer(),
       item.sets.length > 0 && el('div', { class: 'pair' },
         el('button', { class: 'quiet', onclick: () => { view.restEnds = null; update(undoSet(state, view.index)); } }, 'Deshacer última serie'),

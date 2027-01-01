@@ -34,8 +34,10 @@ await withApp(async ({ open }) => {
   await save('10', '22,5');
   await sets(1);
   await see('22,5 kg × 10');
-  await see('Descanso');
-  assert.equal(await page.getByLabel(/^Peso en/).inputValue(), '22,5');
+  await see('Descanso 3:00');
+  await see('Serie 2 de 3');
+  await see('Hiciste más de 6: para la siguiente serie sube a 25 kg');
+  assert.equal(await page.getByLabel(/^Peso en/).inputValue(), '25');
   await save('9');
   await sets(2);
   await noOverflow(page, 'entreno');
@@ -97,7 +99,7 @@ await withApp(async ({ open }) => {
   await begin(page);
   await heading('Sentadilla trasera con barra');
   await save('10', '40');
-  await see('Descanso 2:00');
-  await page.clock.fastForward(121000);
+  await see('Descanso 3:00');
+  await page.clock.fastForward(181000);
   await see('Descanso terminado');
 });

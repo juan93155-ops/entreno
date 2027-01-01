@@ -127,3 +127,6 @@ a.button { display: grid; place-items: center; text-decoration: none; color: inh
 .stats dt { color: var(--muted); font-size: .85rem; }
 .stats dd { margin: 0; font-size: 1.1rem; font-weight: 700; }
 .chart-goal { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+.set-form h2 { margin: 0; }
+.hint { margin: 0; font-weight: 600; }

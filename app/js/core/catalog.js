@@ -128,6 +128,10 @@ export const allSlugs = () => [...CODES.keys()];
 export const needsBench = (slug) => CODES.get(slug) === 'H';
 export const softOf = (slug) => SOFT[slug] ?? null;
 export const isBarbell = (slug) => slug.startsWith('barbell-');
+// Básicos en los que conviene cargar pesado con pocas repeticiones.
+const HEAVY = new Set(['barbell-bench-press', 'barbell-incline-bench-press', 'machine-chest-press', 'incline-machine-chest-press',
+  'barbell-overhead-press', 'barbell-bent-over-row', 'barbell-squat', 'machine-leg-press']);
+export const isHeavy = (slug) => HEAVY.has(slug);
 export const modeOf = (slug) => (slug === 'front-plank' ? 'time' : 'GDH'.includes(CODES.get(slug)) ? 'weight' : 'reps');
 export const mainEquipment = (slug) => ({ G: 'gym', S: 'gym', D: 'dumbbell', H: 'dumbbell', B: 'band', N: 'none', P: 'none' })[CODES.get(slug)];
 
