@@ -70,9 +70,13 @@ await withApp(async ({ open }) => {
   await page.getByLabel('Enlace de Spotify').fill('https://open.spotify.com/playlist/abc');
   await button('Guardar música').click();
   await see('Verás «Abrir mi música»');
+  assert.equal(await page.getByText('Pecho', { exact: true }).isVisible(), false); // cerrado al entrar
+  await page.getByText('Ejercicios favoritos', { exact: true }).click();
   await page.getByText('Pecho', { exact: true }).click();
   await page.getByLabel('Aperturas de pecho en polea').check();
+  await see('Ejercicios favoritos (1)');
   await see('Pecho (1)');
+  assert.equal(await page.getByLabel('Aperturas de pecho en polea').isVisible(), true); // sigue abierto
   await page.getByLabel('Libras').check();
   await page.getByLabel('Altura, pies').fill('5');
   await page.getByLabel('Altura, pulgadas').fill('9');

@@ -81,14 +81,17 @@ const measuresCard = ({ state, update }) => {
     height.node, goal.node, el('p', { class: 'muted' }, 'El peso se anota en Progreso.'), message, el('button', { onclick: save }, 'Guardar medidas'));
 };
 
-const favoritesCard = ({ state, update, exercises }) => el('section', { class: 'card' },
-  el('h2', {}, 'Ejercicios favoritos'),
-  MUSCLE_IDS.map((m) => {
-    const n = (state.favorites[m] ?? []).length;
-    return el('details', { open: openMuscles.has(m), ontoggle: (e) => { if (e.target.open) openMuscles.add(m); else openMuscles.delete(m); } },
-      el('summary', {}, `${MUSCLES[m]}${n ? ` (${n})` : ''}`), favoritesList(state, update, exercises, m));
-  }));
-const openMuscles = new Set();
+const opened = new Set(); // desplegables abiertos, para que no se cierren al marcar
+const folding = (id, props, title, ...body) => el('details', { ...props, open: opened.has(id), ontoggle: (e) => { if (e.target.open) opened.add(id); else opened.delete(id); } },
+  el('summary', {}, title), ...body.flat());
+
+const favoritesCard = ({ state, update, exercises }) => {
+  const count = (m) => (state.favorites[m] ?? []).length;
+  const total = MUSCLE_IDS.reduce((n, m) => n + count(m), 0);
+  const label = (name, n) => (n ? `${name} (${n})` : name);
+  return folding('favorites', { class: 'card fold' }, el('h2', {}, label('Ejercicios favoritos', total)),
+    MUSCLE_IDS.map((m) => folding(m, { class: 'fold' }, label(MUSCLES[m], count(m)), favoritesList(state, update, exercises, m))));
+};
 
 const musicCard = ({ state, update }) => {
   const field = el('input', { type: 'url', value: state.settings.music ?? '', placeholder: 'https://open.spotify.com/playlist/…', 'aria-label': 'Enlace de Spotify', 'data-key': 'music' });

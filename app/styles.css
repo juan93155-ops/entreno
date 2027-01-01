@@ -126,6 +126,14 @@ legend { padding: 0 0 var(--s2); font-weight: 650; }
 details summary { min-height: 44px; display: flex; align-items: center; font-weight: 650; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 details ol { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--s2); }
 
+/* Secciones que se abren y cierran */
+.fold > summary { justify-content: space-between; gap: 1rem; min-height: 48px; text-decoration: none; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: -4px var(--s1) 0 0; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.fold[open] > summary::after { margin-top: 6px; transform: rotate(225deg); }
+.card.fold { display: block; }
+.card.fold .fold { border-top: 1px solid var(--line); }
+
 /* Favoritos */
 .favorite { position: relative; display: flex; align-items: center; gap: var(--s3); min-height: 58px; padding: var(--s2) 0; border-top: 1px solid var(--line); cursor: pointer; }
 .favorite:first-child { border-top: 0; }
