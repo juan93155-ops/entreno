@@ -1,4 +1,7 @@
-import { el, check, unitPicker, dayPicker, toast, longDate, MEDICAL } from './dom.js';
+import { el, check, unitPicker, toast, longDate, MEDICAL, MUSCLES } from './dom.js';
+import { weekEditor, heightField, weightField, goalMessage, paceText, favoritesList } from './forms.js';
+import { MUSCLE_IDS, allSlugs } from '../core/catalog.js';
+import { musicUrl } from '../core/profile.js';
 import { exportBackup, parseBackup } from '../core/backup.js';
 import { localDate } from '../core/state.js';
 import { parseVideoPack } from '../videos.js';
@@ -11,7 +14,9 @@ const fileButton = (label, onfile) => el('label', { class: 'button file' }, labe
 
 const videosCard = ({ store }) => {
   const status = el('p', { class: 'muted', role: 'status' });
-  store.getVideo('front-plank').then((v) => { status.textContent ||= v ? 'Los videos ya están en este teléfono.' : 'Aún no hay videos en este teléfono.'; });
+  Promise.all([store.getVideo('front-plank'), store.getVideo('dumbbell-curl')]).then(([old, all]) => {
+    status.textContent ||= all ? 'Los videos ya están en este teléfono.' : old ? 'Hay ejercicios nuevos: carga el archivo de videos actualizado.' : 'Aún no hay videos en este teléfono.';
+  });
   const load = async (text) => {
     const pack = parseVideoPack(text);
     if (!pack.ok) { status.textContent = pack.error; return; }
@@ -68,6 +73,47 @@ const goalsCard = ({ state, update }) => {
     el('button', { onclick: () => update((s) => ({ ...s, goals: [...s.goals, { id: crypto.randomUUID(), text: 'Nueva meta', longOnly: false }] })) }, 'Añadir meta'));
 };
 
+const measuresCard = ({ state, update }) => {
+  const { settings, profile, bodyWeights } = state;
+  const height = heightField(profile.heightCm, settings.unit);
+  const goal = weightField(profile.goalKg, settings.unit, 'Meta de peso', 'goal');
+  const message = el('p', { class: 'error', role: 'alert' });
+  const save = () => {
+    const heightCm = height.read();
+    if (heightCm === null) { message.textContent = 'Escribe una altura válida.'; return; }
+    const goalKg = goal.empty() ? null : goal.read();
+    const error = goal.empty() ? null : goalMessage(goalKg, heightCm, settings.unit);
+    if (error) { message.textContent = error; return; }
+    update((s) => ({ ...s, profile: { ...s.profile, heightCm, goalKg, start: s.profile.start ?? s.bodyWeights.at(-1) ?? null } }));
+    const pace = goalKg !== null && bodyWeights.length ? paceText(bodyWeights.at(-1).kg, goalKg) : null;
+    toast(pace ? `Guardado. ${pace}` : 'Guardado.');
+  };
+  return el('section', { class: 'card' }, el('h2', {}, 'Tus medidas y tu meta'),
+    unitPicker(settings.unit, (unit) => update((s) => ({ ...s, settings: { ...s.settings, unit } }))),
+    height.node, goal.node, el('p', { class: 'muted' }, 'El peso se anota en Progreso.'), message, el('button', { onclick: save }, 'Guardar medidas'));
+};
+
+const favoritesCard = ({ state, update, exercises }) => el('section', { class: 'card' },
+  el('h2', {}, 'Ejercicios favoritos'),
+  MUSCLE_IDS.map((m) => {
+    const n = (state.favorites[m] ?? []).length;
+    return el('details', { open: openMuscles.has(m), ontoggle: (e) => { if (e.target.open) openMuscles.add(m); else openMuscles.delete(m); } },
+      el('summary', {}, `${MUSCLES[m]}${n ? ` (${n})` : ''}`), favoritesList(state, update, exercises, m));
+  }));
+const openMuscles = new Set();
+
+const musicCard = ({ state, update }) => {
+  const field = el('input', { type: 'url', value: state.settings.music ?? '', placeholder: 'https://open.spotify.com/playlist/…', 'aria-label': 'Enlace de Spotify', 'data-key': 'music' });
+  const save = () => {
+    const url = musicUrl(field.value);
+    if (field.value.trim() && !url) { toast('Pega un enlace de Spotify que empiece por https://open.spotify.com'); return; }
+    update((s) => ({ ...s, settings: { ...s.settings, music: url } }));
+    toast(url ? 'Listo. Verás «Abrir mi música» en cada entreno.' : 'Música quitada.');
+  };
+  return el('section', { class: 'card' }, el('h2', {}, 'Música'),
+    el('p', { class: 'muted' }, 'En Spotify, abre tu playlist, toca Compartir y luego Copiar enlace. Pégalo aquí.'), field, el('button', { onclick: save }, 'Guardar música'));
+};
+
 export const render = (root, ctx) => {
   const { state, update } = ctx;
   const { settings } = state;
@@ -76,16 +122,16 @@ export const render = (root, ctx) => {
     el('h1', {}, 'Ajustes'),
     el('section', { class: 'card' },
       el('h2', {}, 'Tu semana'),
-      dayPicker('Días de pesas', 'lift', settings.liftDays, (liftDays) => set({ liftDays })),
-      dayPicker('Días de caminata', 'walk', settings.walkDays, (walkDays) => set({ walkDays })),
-      dayPicker('Días de turno largo', 'long', settings.longDays, (longDays) => set({ longDays })),
-      unitPicker(settings.unit, (unit) => set({ unit })),
+      weekEditor(settings, set),
       check('Tengo una lesión o condición médica', settings.injury, (injury) => set({ injury })),
       settings.injury && el('p', { class: 'notice' }, MEDICAL)),
+    measuresCard(ctx),
+    favoritesCard(ctx),
     goalsCard(ctx),
+    musicCard(ctx),
     videosCard(ctx),
     backupCard(ctx),
     el('section', { class: 'card' },
       el('h2', {}, 'Créditos'),
-      el('p', { class: 'muted small' }, 'Exercise data © MoveKit (https://movekit.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Selección de 24 ejercicios, solo textos en español. Animaciones © MoveKit, solo para uso privado.')));
+      el('p', { class: 'muted small' }, `Exercise data © MoveKit (https://movekit.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Selección de ${allSlugs().length} ejercicios, solo textos en español. Animaciones © MoveKit, solo para uso privado.`)));
 };

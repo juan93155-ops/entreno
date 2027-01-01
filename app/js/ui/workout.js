@@ -1,8 +1,8 @@
-import { el, equipmentSelect, number, MEDICAL, PAIN } from './dom.js';
-import { hasSoft, isBarbell } from '../core/catalog.js';
+import { el, equipmentSelect, number, MEDICAL, PAIN, TYPE_NAMES } from './dom.js';
+import { isBarbell, optionsFor, softOf, needsBench } from '../core/catalog.js';
 import { prescribe } from '../core/progression.js';
 import { parseNumber, toKg, fromKg } from '../core/units.js';
-import { setEquipment, setSoft, logSet, undoSet, finishSession, discardSession } from '../core/session.js';
+import { setItemEquipment, swapExercise, setSoft, logSet, undoSet, finishSession, discardSession } from '../core/session.js';
 
 const REST_MS = 120000;
 const view = { id: null, index: 0, extra: false, restEnds: null };
@@ -25,10 +25,9 @@ const WHY = {
   time: { first: 'Mantén la postura sin aguantar la respiración.', same: 'Intenta aguantar el tiempo completo en las tres series.', up: 'La última vez lo lograste: hoy 5 segundos más.' },
 };
 
-const weightLabel = (slug, unit) => {
-  if (isBarbell(slug)) return `Peso en ${unit}, con la barra`;
-  if (slug.includes('goblet') || slug === 'lat-pulldown') return `Peso en ${unit}`;
-  return `Peso en ${unit} de cada mancuerna`;
+const weightLabel = (slug, unit, pair) => {
+  if (isBarbell(slug) || slug.startsWith('ez-bar')) return `Peso en ${unit}, con la barra`;
+  return pair ? `Peso en ${unit} de cada mancuerna` : `Peso en ${unit}`;
 };
 
 export const describeSet = (set, mode, unit) => {
@@ -67,7 +66,9 @@ const media = (slug, steps, store) => {
   return box;
 };
 
-const setForm = ({ state, update }, item, plan) => {
+const PER_SIDE = new Set(['single-leg-glute-bridge', 'cable-low-single-arm-lateral-raise', 'dumbbell-single-arm-row', 'bayesian-curl', 'dumbbell-goblet-reverse-lunge', 'single-leg-standing-calf-raise', 'bodyweight-reverse-lunge', 'dead-bug']);
+
+const setForm = ({ state, update, exercises }, item, plan) => {
   const { unit } = state.settings;
   const weighted = plan.mode === 'weight';
   const previous = item.sets.filter((s) => s.slug === item.slug).at(-1);
@@ -87,11 +88,11 @@ const setForm = ({ state, update }, item, plan) => {
       const exact = kg !== null && weight.value === number(fromKg(kg, unit)) ? kg : toKg(load, unit);
       view.restEnds = state.active.kind === 'full' ? Date.now() + REST_MS : null;
       view.extra = false;
-      update(logSet(state, item.muscle, { weightKg: weighted ? exact : null, amount: done }));
+      update(logSet(state, view.index, { weightKg: weighted ? exact : null, amount: done }));
     },
   },
-  weighted && el('label', {}, el('span', {}, weightLabel(item.slug, unit)), weight),
-  el('label', {}, el('span', {}, plan.mode === 'time' ? 'Segundos' : item.slug === 'single-leg-glute-bridge' ? 'Repeticiones por pierna' : 'Repeticiones'), amount),
+  weighted && el('label', {}, el('span', {}, weightLabel(item.slug, unit, exercises[item.slug].pair)), weight),
+  el('label', {}, el('span', {}, plan.mode === 'time' ? 'Segundos' : PER_SIDE.has(item.slug) ? 'Repeticiones por lado' : 'Repeticiones'), amount),
   error,
   el('button', { class: 'primary', type: 'submit' }, 'Guardar serie'));
 };
@@ -110,6 +111,9 @@ export const render = (root, ctx) => {
   const item = active.items[view.index];
   const plan = prescribe(item.slug, state.sessions, { today: active.date, unit: settings.unit, increments: state.increments });
   const info = exercises[item.slug];
+  const taken = active.items.filter((_, i) => i !== view.index).map((i) => i.slug);
+  const possible = optionsFor(item.muscle, item.equipment, state.favorites[item.muscle]).filter((slug) => !taken.includes(slug));
+  const others = possible.includes(item.slug) ? possible : [item.slug, ...possible];
   const complete = item.sets.length >= wanted && !view.extra;
   const last = view.index === active.items.length - 1;
   const go = (index) => { Object.assign(view, { index, extra: false, restEnds: null }); rerender(); scrollTo(0, 0); };
@@ -127,7 +131,7 @@ export const render = (root, ctx) => {
 
   root.append(
     el('header', { class: 'row' },
-      el('p', { class: 'muted' }, `${active.kind === 'short' ? '5 minutos' : `Pesas ${active.type}`}, ejercicio ${view.index + 1} de ${active.items.length}`),
+      el('p', { class: 'muted' }, `${TYPE_NAMES[active.type]}${active.kind === 'short' ? ' de 5 minutos' : ''}, ejercicio ${view.index + 1} de ${active.items.length}`),
       el('button', { class: 'quiet', onclick: () => navigate('today') }, 'Salir')),
     el('h1', {}, info.name),
     media(item.slug, steps, store),
@@ -141,14 +145,19 @@ export const render = (root, ctx) => {
       complete ? el('p', { class: 'complete' }, 'Ejercicio completo') : setForm(ctx, item, plan),
       view.restEnds && !(complete && last) && restTimer(),
       item.sets.length > 0 && el('div', { class: 'pair' },
-        el('button', { class: 'quiet', onclick: () => { view.restEnds = null; update(undoSet(state, item.muscle)); } }, 'Deshacer última serie'),
+        el('button', { class: 'quiet', onclick: () => { view.restEnds = null; update(undoSet(state, view.index)); } }, 'Deshacer última serie'),
         complete && el('button', { class: 'quiet', onclick: () => { view.extra = true; rerender(); } }, 'Otra serie'))),
     el('div', { class: 'pair' },
       view.index > 0 && el('button', { onclick: () => go(view.index - 1) }, 'Anterior'),
       next),
     el('section', { class: 'card' },
-      item.muscle !== 'core' && active.kind === 'full' && equipmentSelect(item.muscle, item.equipment, (eq) => update(setEquipment(state, item.muscle, eq))),
-      hasSoft(item.muscle, item.equipment) && el('button', { 'aria-pressed': String(item.soft), onclick: () => update(setSoft(state, item.muscle, !item.soft)) }, item.soft ? 'Volver a la versión normal' : 'Versión suave'),
+      el('label', { class: 'stack' }, el('span', {}, 'Cambiar ejercicio'),
+        el('select', { 'data-key': 'swap', onchange: (e) => update(swapExercise(state, view.index, e.target.value)) },
+          others.map((slug) => el('option', { value: slug, selected: slug === item.slug }, `${exercises[slug].name}${item.equipment === 'dumbbell' && needsBench(slug) ? ' (con banco)' : ''}`)))),
+      active.kind === 'full' && el('div', { class: 'row' }, el('span', {}, 'Equipo'), equipmentSelect(item.muscle, item.equipment, (eq) => update(setItemEquipment(state, view.index, eq)))),
+      item.hard ? el('button', { onclick: () => update(setSoft(state, view.index, false)) }, 'Volver a la versión normal')
+        : softOf(item.slug) && el('button', { onclick: () => update(setSoft(state, view.index, true)) }, 'Versión suave'),
+      settings.music && el('a', { class: 'button', href: settings.music, target: '_blank', rel: 'noopener' }, 'Abrir mi música'),
       steps,
       el('p', { class: 'notice' }, PAIN, settings.injury && ` ${MEDICAL}`)),
     el('button', { class: 'quiet', onclick: discard }, 'Descartar entreno'),

@@ -3,8 +3,9 @@ import { lineChart } from './chart.js';
 import { allSlugs, modeOf } from '../core/catalog.js';
 import { completedDays } from '../core/schedule.js';
 import { defaultIncrement, historyOf } from '../core/progression.js';
-import { exerciseSeries, recordBodyWeight } from '../core/progress.js';
-import { localDate } from '../core/state.js';
+import { exerciseSeries } from '../core/progress.js';
+import { weightSummary } from '../core/profile.js';
+import { weighForm, bmiText } from './forms.js';
 import { parseNumber, toKg, fromKg } from '../core/units.js';
 
 let chosen = null;
@@ -36,23 +37,22 @@ const exerciseCard = ({ state, update, exercises, rerender }) => {
       })));
 };
 
-const bodyCard = ({ state, update }) => {
+const bodyCard = (ctx) => {
+  const { state, navigate } = ctx;
   const { unit } = state.settings;
-  const input = el('input', { type: 'text', inputMode: 'decimal', class: 'short', autocomplete: 'off' });
+  const show = (kg) => `${number(fromKg(kg, unit))} ${unit}`;
   const points = state.bodyWeights.map((w) => ({ date: w.date, value: fromKg(w.kg, unit) }));
+  const sum = weightSummary(state);
+  const stats = sum && [['Inicio', show(sum.start)], ['Ahora', show(sum.now)], ...(sum.goal === null ? [] : [['Meta', show(sum.goal)], ['Falta', sum.reached ? 'Nada' : show(sum.left)]])];
   return el('section', { class: 'card' },
     el('h2', {}, 'Peso corporal'),
-    el('p', { class: 'muted' }, 'Opcional, una vez por semana. Sube y baja por muchas razones: mira la tendencia, no un solo día.'),
-    points.length > 0 && lineChart(points, unit, 'Peso corporal'),
-    el('form', {
-      class: 'set-form',
-      onsubmit: (e) => {
-        e.preventDefault();
-        const value = parseNumber(input.value);
-        if (!value) { toast('Escribe un número mayor que cero.'); input.focus(); return; }
-        update((s) => recordBodyWeight(s, localDate(new Date()), toKg(value, unit)));
-      },
-    }, el('label', {}, el('span', {}, `Tu peso esta semana (${unit})`), input), el('button', { type: 'submit' }, 'Guardar peso')));
+    stats && el('dl', { class: 'stats' }, stats.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
+    sum?.reached && el('p', { class: 'complete' }, 'Llegaste a tu meta.'),
+    points.length > 0 && lineChart(points, unit, 'Peso corporal', sum?.goal ? fromKg(sum.goal, unit) : null),
+    el('p', { class: 'muted' }, 'Sube y baja por muchas razones: mira la tendencia, no un solo día.'),
+    sum?.bmi && el('p', { class: 'muted small' }, bmiText(sum.now, state.profile.heightCm)),
+    weighForm(ctx),
+    (!state.profile.heightCm || state.profile.goalKg === null) && el('button', { class: 'quiet', onclick: () => navigate('settings') }, 'Poner mi altura y mi meta'));
 };
 
 export const render = (root, ctx) => {
@@ -60,6 +60,6 @@ export const render = (root, ctx) => {
   root.append(
     el('h1', {}, 'Progreso'),
     el('section', { class: 'card' }, el('p', { class: 'hero' }, String(days)), el('p', { class: 'muted' }, days === 1 ? 'día cumplido' : 'días cumplidos')),
-    exerciseCard(ctx),
-    bodyCard(ctx));
+    bodyCard(ctx),
+    exerciseCard(ctx));
 };

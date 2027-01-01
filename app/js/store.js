@@ -1,4 +1,4 @@
-import { initialState } from './core/state.js';
+import { initialState, migrate } from './core/state.js';
 
 let opening;
 let revision = 0; // última versión del historial que conoce esta ventana
@@ -47,7 +47,7 @@ export const store = {
   load: () => run('state', 'readonly', (os, done) => {
     const rev = os.get('revision');
     const current = os.get('current');
-    current.onsuccess = () => { revision = rev.result ?? 0; done(current.result ?? initialState()); };
+    current.onsuccess = () => { revision = rev.result ?? 0; done(current.result ? migrate(current.result) : initialState()); };
   }),
 
   // Falla con «StaleError» si otra ventana guardó algo que esta no conoce.

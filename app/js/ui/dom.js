@@ -12,9 +12,10 @@ export const el = (tag, props = {}, ...children) => {
 };
 
 export const MUSCLES = {
-  legs: 'Piernas', chest: 'Pecho', back: 'Espalda', posterior: 'Glúteos y femorales', shoulders: 'Hombros', pull: 'Espalda (jalón)', core: 'Abdomen',
+  chest: 'Pecho', shoulders: 'Hombro', triceps: 'Tríceps', back: 'Espalda', biceps: 'Bíceps', legs: 'Pierna', core: 'Abdomen',
 };
 export const EQUIPMENT = { gym: 'Gimnasio', dumbbell: 'Mancuernas', band: 'Bandas', none: 'Sin equipo' };
+export const TYPE_NAMES = { push: 'Push', pull: 'Pull', legs: 'Pierna', A: 'Pesas A', B: 'Pesas B' };
 export const DAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 export const WEEK = [1, 2, 3, 4, 5, 6, 0];
 
@@ -26,10 +27,8 @@ export const check = (label, checked, onchange, key) =>
   el('label', { class: 'check' }, el('input', { type: 'checkbox', checked, 'data-key': key ?? label, onchange: (e) => onchange(e.target.checked) }), el('span', {}, label));
 
 export const equipmentSelect = (muscle, value, onchange) =>
-  el('label', { class: 'row' },
-    el('span', {}, MUSCLES[muscle]),
-    el('select', { 'aria-label': MUSCLES[muscle], 'data-key': `eq-${muscle}`, onchange: (e) => onchange(e.target.value) },
-      Object.entries(EQUIPMENT).map(([id, name]) => el('option', { value: id, selected: id === value }, name))));
+  el('select', { 'aria-label': `Equipo para ${MUSCLES[muscle].toLowerCase()}`, 'data-key': `eq-${muscle}`, onchange: (e) => onchange(e.target.value) },
+    Object.entries(EQUIPMENT).map(([id, name]) => el('option', { value: id, selected: id === value }, name)));
 
 export const unitPicker = (unit, onchange) =>
   el('fieldset', { class: 'segmented' }, el('legend', {}, 'Peso en'),

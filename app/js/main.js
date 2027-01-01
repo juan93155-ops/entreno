@@ -1,13 +1,13 @@
 import { store } from './store.js';
 import { localDate } from './core/state.js';
 import { el, toast } from './ui/dom.js';
-import * as setup from './ui/setup.js';
+import * as welcome from './ui/welcome.js';
 import * as today from './ui/today.js';
 import * as progress from './ui/progress.js';
 import * as settings from './ui/settings.js';
 import * as workout from './ui/workout.js';
 
-const SCREENS = { setup, today, workout, progress, settings };
+const SCREENS = { welcome, today, workout, progress, settings };
 const NAV = [['today', 'Hoy'], ['progress', 'Progreso'], ['settings', 'Ajustes']];
 
 const root = document.getElementById('screen');
@@ -18,13 +18,13 @@ let shownDate;
 
 const paint = () => {
   const key = document.activeElement?.dataset?.key;
-  const current = state.settings.setupDone ? screen : 'setup';
+  const current = state.settings.setupDone ? screen : 'welcome';
   for (const s of Object.values(SCREENS)) s.leave?.();
   shownDate = localDate(new Date());
   root.replaceChildren();
   root.className = current;
   SCREENS[current].render(root, { state, update, navigate, rerender: paint, current: () => state, today: shownDate, exercises, store });
-  nav.hidden = current === 'setup' || current === 'workout';
+  nav.hidden = current === 'welcome' || current === 'workout';
   nav.replaceChildren(...NAV.map(([id, name]) => el('button', { 'aria-current': id === current ? 'page' : undefined, onclick: () => navigate(id) }, name)));
   if (key) root.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
 };

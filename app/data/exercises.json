@@ -1,48 +1,4 @@
 {
- "barbell-squat": {
-  "name": "Sentadilla trasera con barra",
-  "instructions": [
-   "Ajusta la barra en el rack a la altura aproximada del pecho. Colócate debajo y apóyala sobre la parte alta de la espalda.",
-   "Agarra la barra con las manos algo más separadas que los hombros y activa el core. Saca la barra del rack y da un paso atrás.",
-   "Coloca los pies al ancho de los hombros, con las puntas algo hacia fuera. Mantén el pecho erguido.",
-   "Lleva la cadera hacia atrás y hacia abajo. Flexiona las rodillas hasta que los muslos queden aproximadamente paralelos al suelo.",
-   "Empuja con toda la planta de los pies para incorporarte. Mantén el pecho erguido y la barra en una trayectoria vertical.",
-   "Extiende por completo la cadera y las rodillas. Recupera la respiración y activa de nuevo el core antes de repetir con control."
-  ]
- },
- "dumbbell-goblet-squat": {
-  "name": "Sentadilla goblet con mancuerna",
-  "instructions": [
-   "Ponte de pie con los pies al ancho de los hombros y las puntas ligeramente hacia fuera. Sostén una mancuerna en vertical frente al pecho.",
-   "Sujeta el extremo superior de la mancuerna con ambas manos y mantén los codos debajo de la carga.",
-   "Activa el core y alinea las costillas sobre la pelvis. Dirige la mirada al frente.",
-   "Lleva la cadera hacia atrás y abajo. Mantén las rodillas en la dirección de las puntas de los pies.",
-   "Baja hasta que los muslos queden paralelos al suelo o un poco más abajo, si mantienes la postura. Conserva el pecho erguido y los codos por dentro de las rodillas.",
-   "Presiona con toda la planta del pie para ponerte de pie. Termina con la cadera y las rodillas extendidas."
-  ]
- },
- "band-squat": {
-  "name": "Sentadilla con banda elástica",
-  "instructions": [
-   "Coloca una banda elástica cerrada alrededor de las piernas, justo por encima de las rodillas.",
-   "Ponte de pie con los pies aproximadamente al ancho de los hombros y las puntas ligeramente hacia fuera.",
-   "Activa los abdominales, mantén el pecho erguido y lleva los brazos al frente.",
-   "Lleva la cadera hacia atrás y flexiona las rodillas. Empuja hacia fuera contra la banda.",
-   "Baja hasta que los muslos queden aproximadamente paralelos al suelo.",
-   "Empuja con toda la planta de los pies para incorporarte y repite."
-  ]
- },
- "bodyweight-squat": {
-  "name": "Sentadilla sin carga",
-  "instructions": [
-   "Ponte de pie con los pies a la anchura de los hombros y las puntas ligeramente hacia fuera.",
-   "Activa el core, eleva el pecho y junta las manos delante de la parte alta del pecho con los codos flexionados.",
-   "Lleva las caderas hacia atrás y abajo como si fueras a sentarte. Mantén el peso sobre los talones.",
-   "Baja hasta que los muslos queden paralelos al suelo o un poco por debajo. Mantén las rodillas en la dirección de los dedos de los pies.",
-   "Mantén el pecho elevado y la columna neutra durante todo el descenso, también al llegar abajo.",
-   "Empuja el suelo con los talones para volver a ponerte de pie. Contrae los glúteos al terminar."
-  ]
- },
  "barbell-bench-press": {
   "name": "Press de banca con barra",
   "instructions": [
@@ -54,6 +10,119 @@
    "Empuja la barra hacia arriba de forma explosiva a través del pecho y los tríceps, deteniéndote justo antes de bloquear los codos."
   ]
  },
+ "dumbbell-incline-bench-press": {
+  "name": "Press de banca inclinado con mancuernas",
+  "instructions": [
+   "Pon el banco a una inclinación de 30 a 45 grados y siéntate con una mancuerna apoyada en cada muslo.",
+   "Sube las mancuernas a los hombros con un impulso de las rodillas, una cada vez, y túmbate con las pesas a la altura del pecho.",
+   "Lleva las escápulas hacia atrás y hacia abajo contra el banco, con los pies bien apoyados en el suelo.",
+   "Empuja las dos mancuernas hacia arriba hasta que los brazos queden casi rectos, manteniendo las pesas separadas.",
+   "Baja con control hasta la altura del pecho, con los codos entre 45 y 60 grados respecto al torso.",
+   "Haz una breve pausa abajo y vuelve a empujar con potencia."
+  ],
+  "pair": true
+ },
+ "cable-high-to-low-fly": {
+  "name": "Aperturas de arriba abajo en polea",
+  "instructions": [
+   "Coloca ambas poleas en su posición más alta y selecciona una carga ligera en cada lado.",
+   "Sujeta una empuñadura con cada mano con agarre neutro y colócate en una postura estrecha y escalonada, con un pie adelantado y el talón trasero ligeramente elevado.",
+   "Tensa el abdomen y mantén el torso erguido. Empieza con una ligera flexión de ambos codos y deja que se flexionen un poco más a medida que las empuñaduras se juntan.",
+   "Lleva ambas manos hacia abajo y hacia dentro en un arco amplio hasta que casi se toquen delante de la cadera.",
+   "Mantén la contracción un instante sin que las empuñaduras se toquen.",
+   "Deja que los brazos se abran de nuevo con control hasta notar un estiramiento en el pecho y repite."
+  ]
+ },
+ "dumbbell-bench-press": {
+  "name": "Press de banca con mancuernas",
+  "instructions": [
+   "Siéntate en un banco plano con una mancuerna sobre cada muslo y túmbate mientras impulsas las mancuernas con las rodillas hasta el pecho.",
+   "Apoya los pies planos en el suelo y lleva las escápulas hacia atrás y hacia abajo contra el banco.",
+   "Empuja las mancuernas hacia arriba hasta extender los brazos por completo, con las pesas alineadas sobre los hombros.",
+   "Baja las mancuernas despacio hasta la altura del pecho, con los codos entre 45 y 60 grados respecto al torso.",
+   "Haz una breve pausa cuando las mancuernas lleguen a los lados del pecho, manteniendo toda la tensión en la espalda alta.",
+   "Vuelve a empujar las mancuernas de forma explosiva, impulsando con el pecho y los tríceps hasta arriba."
+  ],
+  "pair": true
+ },
+ "machine-chest-press": {
+  "name": "Press de pecho en máquina",
+  "instructions": [
+   "Ajusta la altura del asiento para que las empuñaduras queden alineadas con la mitad del pecho.",
+   "Siéntate con la espalda apoyada en el respaldo y los pies firmes en el suelo delante del asiento.",
+   "Sujeta las empuñaduras con agarre neutro o prono, según la configuración de la máquina.",
+   "Tensa el core y empuja las empuñaduras hacia delante hasta que los brazos estén casi extendidos.",
+   "Haz una breve pausa al final apretando el pecho y devuelve las empuñaduras con control.",
+   "Detente cuando las empuñaduras lleguen a un estiramiento profundo a la altura del pecho y empuja para la siguiente repetición."
+  ]
+ },
+ "barbell-incline-bench-press": {
+  "name": "Press de banca inclinado con barra",
+  "instructions": [
+   "Ajusta el banco a unos 30 a 45 grados y túmbate con los pies bien apoyados en el suelo.",
+   "Agarra la barra algo más abierta que la anchura de los hombros y lleva las escápulas hacia atrás contra el respaldo.",
+   "Desengancha la barra hasta tener los brazos totalmente extendidos, con las muñecas alineadas justo sobre los codos.",
+   "Baja la barra despacio hasta el pecho alto, con los codos a unos 60 a 75 grados del tronco.",
+   "Haz una breve pausa en el pecho, manteniendo la espalda alta firme y la tensión de todo el cuerpo.",
+   "Empuja la barra de vuelta a través del pecho alto y los tríceps hasta extender los brazos."
+  ]
+ },
+ "incline-machine-chest-press": {
+  "name": "Press de pecho inclinado en máquina",
+  "instructions": [
+   "Ajusta el asiento para que las empuñaduras queden justo por debajo de la altura de los hombros y carga la máquina.",
+   "Siéntate con la espalda apoyada en el respaldo, los pies firmes en el suelo y la cadera bien asentada y de frente en el asiento.",
+   "Sujeta las empuñaduras con las palmas hacia delante y lleva las escápulas hacia abajo y hacia atrás.",
+   "Exhala y empuja las empuñaduras hacia arriba y hacia delante hasta que los codos queden casi extendidos.",
+   "Mantén un instante la posición alta sin bloquear los codos con fuerza.",
+   "Baja las empuñaduras con control hasta notar un estiramiento en el pecho y repite."
+  ]
+ },
+ "machine-pec-fly": {
+  "name": "Aperturas de pecho en máquina",
+  "instructions": [
+   "Ajusta el asiento para que las empuñaduras queden a la altura del pecho, con los codos más o menos alineados con los hombros.",
+   "Sujeta ambas empuñaduras con una ligera flexión de codos y apoya la espalda con firmeza en el respaldo.",
+   "Tensa el core y lleva las escápulas hacia atrás y hacia abajo para fijar una posición estable del pecho.",
+   "Junta las empuñaduras en un arco amplio apretando el pecho, con el ángulo de los codos fijo.",
+   "Haz una pausa en el centro cuando las empuñaduras se encuentren y mantén una contracción intensa del pecho durante un segundo completo.",
+   "Deja que las empuñaduras se abran despacio, en 2 o 3 segundos, hasta notar un estiramiento controlado del pecho."
+  ]
+ },
+ "cable-pec-fly": {
+  "name": "Aperturas de pecho en polea",
+  "instructions": [
+   "Coloca ambas poleas a la altura del pecho y sujeta una empuñadura con cada mano con una ligera flexión de codos.",
+   "Da un paso adelante para quedar en postura escalonada e inclínate ligeramente desde la cadera con el pecho alto.",
+   "Empieza con los brazos abiertos y alineados con el pecho, con las palmas hacia delante.",
+   "Lleva ambas empuñaduras hacia dentro en un arco amplio apretando el pecho, hasta terminar con las manos cerca una de otra delante de ti.",
+   "Haz una pausa al final con una contracción intensa del pecho, manteniendo fija la flexión de codos en todo el recorrido.",
+   "Abre de nuevo los brazos despacio, en 2 o 3 segundos, y haz de 12 a 15 repeticiones."
+  ]
+ },
+ "dumbbell-chest-fly": {
+  "name": "Aperturas con mancuernas",
+  "instructions": [
+   "Siéntate en un banco plano con una mancuerna sobre cada muslo y túmbate mientras subes las pesas hasta el pecho.",
+   "Empuja las mancuernas por encima del pecho con las palmas enfrentadas y una ligera flexión de codos.",
+   "Baja las mancuernas hacia los lados en un arco amplio, manteniendo esa flexión de codos fija en todo momento.",
+   "Detente cuando notes un estiramiento profundo en el pecho y los codos estén más o menos a la altura del banco.",
+   "Haz una breve pausa abajo, en el estiramiento, sin bajar más ni perder el ángulo del codo.",
+   "Aprieta el pecho para volver a juntar las mancuernas sobre el pecho por el mismo arco amplio."
+  ],
+  "pair": true
+ },
+ "parralel-bar-dips": {
+  "name": "Fondos en paralelas",
+  "instructions": [
+   "Agarra las barras paralelas con las palmas enfrentadas y empuja hasta una posición inicial firme con los codos extendidos.",
+   "Activa el core, aprieta los glúteos y mantén las piernas extendidas con los pies juntos.",
+   "Inclina ligeramente el tronco hacia delante para dar prioridad al pecho, o mantente erguido para dar prioridad a los tríceps.",
+   "Baja despacio durante 2 o 3 segundos hasta que los hombros queden aproximadamente a la altura de los codos.",
+   "Haz una breve pausa abajo con el pecho abierto y el cuerpo controlado.",
+   "Empuja de vuelta hasta la extensión completa a través del pecho y los tríceps en un solo movimiento fluido."
+  ]
+ },
  "floor-press": {
   "name": "Press en el suelo con mancuernas",
   "instructions": [
@@ -63,7 +132,8 @@
    "Empuja ambas mancuernas por encima del pecho hasta que los brazos estén casi rectos.",
    "Baja con control hasta que la parte posterior de los brazos toque el suelo y haz una pausa.",
    "Vuelve a empujar sin rebotar y completa las repeticiones indicadas."
-  ]
+  ],
+  "pair": true
  },
  "push-up": {
   "name": "Flexiones",
@@ -76,169 +146,15 @@
    "Recupera la respiración y completa la serie, manteniendo la línea del cuerpo firme en cada repetición."
   ]
  },
- "barbell-bent-over-row": {
-  "name": "Remo inclinado con barra",
+ "wide-push-up": {
+  "name": "Flexiones con agarre abierto",
   "instructions": [
-   "Colócate con los pies a la anchura de los hombros y agarra la barra justo por fuera de las rodillas en supino, con las palmas mirando hacia delante en la posición colgada.",
-   "Inclínate desde la cadera con la espalda recta hasta que el torso quede a unos 45 grados del suelo.",
-   "Activa el core con fuerza y deja la barra colgando justo debajo de los hombros, con los brazos totalmente extendidos.",
-   "Sube la barra hasta la parte baja del abdomen con los codos a unos 45 grados del torso.",
-   "Junta las escápulas arriba y contrae del todo los dorsales y la espalda media.",
-   "Baja la barra con control, en 2 a 3 segundos, sin perder en ningún momento la posición de la espalda."
-  ]
- },
- "dumbbell-neutral-grip-bent-over-row": {
-  "name": "Remo inclinado con mancuernas y agarre neutro",
-  "instructions": [
-   "Colócate de pie con una mancuerna en cada mano y agarre neutro, con las palmas hacia dentro.",
-   "Inclínate desde la cadera con las rodillas un poco flexionadas hasta que el torso quede justo por encima de la horizontal.",
-   "Deja las mancuernas colgando bajo los hombros, con la espalda recta y el abdomen activado.",
-   "Lleva los dos codos hacia atrás y arriba hasta que los pesos lleguen a los lados de la cintura.",
-   "Junta las escápulas arriba sin encoger el cuello.",
-   "Baja las mancuernas con control hasta extender los brazos y repite."
-  ]
- },
- "band-row": {
-  "name": "Remo con banda elástica",
-  "instructions": [
-   "Ancla una banda a la altura del pecho y sujeta las dos asas con los brazos estirados hacia delante.",
-   "Da un paso atrás hasta que la banda tenga tensión con los brazos extendidos y ponte erguido con los pies a la anchura de los hombros.",
-   "Lleva las dos asas hacia las costillas, con los codos pegados a los costados.",
-   "Junta los omóplatos al final de la tracción, notando cómo trabaja la zona media de la espalda.",
-   "Devuelve las manos despacio hacia delante durante 2 a 3 segundos, resistiendo la tensión de la banda en todo el recorrido.",
-   "Haz de 10 a 15 repeticiones, priorizando la contracción de la espalda sobre la velocidad de la tracción."
-  ]
- },
- "backpack-row": {
-  "name": "Remo con mochila",
-  "instructions": [
-   "Llena una mochila resistente y luego inclínate desde la cadera hasta que el tronco quede cerca de 45 grados, con la espalda larga y plana.",
-   "Sujeta los extremos opuestos de la mochila para que quede horizontal, con las correas colgando por debajo y los brazos largos.",
-   "Activa el tronco y mantén una ligera flexión en las dos rodillas.",
-   "Lleva la mochila hacia la cintura empujando los codos hacia atrás y apretando los omóplatos.",
-   "Haz una pausa arriba sin encoger los hombros hacia las orejas.",
-   "Baja la mochila hasta estirar los brazos y repite."
-  ]
- },
- "barbell-romanian-deadlift": {
-  "name": "Peso muerto rumano con barra",
-  "instructions": [
-   "Coloca la barra sobre la línea de los cordones con los pies al ancho de la cadera.",
-   "Agarra la barra con las manos justo por fuera de la cadera e incorpórate hasta extender la cadera y las rodillas.",
-   "Eleva el pecho, lleva las escápulas hacia atrás y activa los abdominales.",
-   "Lleva la cadera hacia atrás y baja la barra por delante de las piernas.",
-   "Detente al llegar al límite de estiramiento de los isquiotibiales. Mantén una ligera flexión de rodillas.",
-   "Presiona los pies contra el suelo y extiende la cadera hasta quedar erguido."
-  ]
- },
- "dumbbell-stiff-leg-deadlift": {
-  "name": "Peso muerto con piernas rígidas y mancuernas",
-  "instructions": [
-   "Ponte de pie con los pies al ancho de la cadera y una mancuerna en cada mano a los lados de los muslos.",
-   "Activa los abdominales, eleva el pecho y desbloquea apenas las rodillas.",
-   "Inclínate desde la cadera y baja las mancuernas junto a las piernas.",
-   "Baja hasta sentir tensión en los isquiotibiales sin redondear la zona lumbar.",
-   "Lleva la cadera hacia delante para incorporarte y contrae los glúteos al final.",
-   "Vuelve a activar el tronco y repite con las mancuernas cerca del cuerpo."
-  ]
- },
- "band-romanian-deadlift": {
-  "name": "Peso muerto rumano con banda elástica",
-  "instructions": [
-   "Pisa el centro de la banda con los pies al ancho de las caderas. Sujeta un asa en cada mano a la altura de los muslos.",
-   "Flexiona ligeramente las rodillas. Mantén la columna neutra y el pecho erguido.",
-   "Lleva las caderas hacia atrás. Deja que las asas bajen por delante de los muslos hasta la altura de las rodillas, con los brazos extendidos.",
-   "Detén el descenso cuando notes un estiramiento claro en los isquiotibiales. Busca tensión antes que profundidad.",
-   "Lleva las caderas hacia delante para volver a ponerte de pie. Contrae los glúteos al final.",
-   "Haz de 10 a 12 repeticiones. Da prioridad a la bisagra de cadera sobre la tensión de la banda."
-  ]
- },
- "single-leg-glute-bridge": {
-  "name": "Puente de glúteo a una pierna",
-  "instructions": [
-   "Túmbate boca arriba con ambas rodillas flexionadas y los pies apoyados en el suelo al ancho de las caderas.",
-   "Eleva una pierna y mantenla en el aire con la pelvis nivelada.",
-   "Activa el core y presiona el talón de apoyo contra el suelo.",
-   "Eleva la cadera hasta alinear los hombros, la cadera y la rodilla de la pierna de apoyo.",
-   "Haz una pausa arriba y contrae el glúteo de apoyo sin arquear la zona lumbar.",
-   "Baja la cadera de forma controlada hasta dejarla justo por encima del suelo. Completa las repeticiones antes de cambiar de lado."
-  ]
- },
- "barbell-overhead-press": {
-  "name": "Press de hombros con barra",
-  "instructions": [
-   "Ponte de pie con los pies a la anchura de los hombros y apoya la barra en la parte delantera de los hombros, justo debajo del mentón.",
-   "Agarra la barra algo más abierto que los hombros, con las muñecas alineadas sobre los codos.",
-   "Activa el core, aprieta los glúteos y toma una buena bocanada de aire para fijar el torso.",
-   "Empuja la barra en línea recta hacia arriba con los hombros y los tríceps, llevando la cabeza ligeramente hacia atrás.",
-   "Bloquea los brazos arriba, con la barra sobre el centro del pie y los bíceps cerca de las orejas.",
-   "Baja la barra con control hasta la parte delantera de los hombros, recupera el aire y repite."
-  ]
- },
- "standing-dumbbell-overhead-press": {
-  "name": "Press de hombros de pie con mancuernas",
-  "instructions": [
-   "Ponte de pie con los pies más o menos a la anchura de los hombros y una mancuerna en cada mano.",
-   "Sube las mancuernas a la altura de los hombros y gira las palmas hacia delante.",
-   "Activa el tronco para que las costillas se mantengan abajo y la zona lumbar no se hunda.",
-   "Empuja las dos mancuernas hacia arriba hasta extender los codos, sin que choquen.",
-   "Baja las dos mancuernas a los hombros con control.",
-   "Mantén la cabeza quieta y la trayectoria vertical mientras repites."
-  ]
- },
- "band-overhead-press": {
-  "name": "Press de hombros con banda elástica",
-  "instructions": [
-   "Pisa el centro de una banda elástica con los pies a la anchura de los hombros.",
-   "Toma un asa o la propia banda con cada mano y llévalas a la altura de los hombros, con las palmas hacia delante.",
-   "Activa los abdominales y aprieta los glúteos para que las costillas se mantengan abajo.",
-   "Empuja las dos manos hacia arriba, separando los brazos de los costados y extendiendo los codos.",
-   "Termina erguido, con las orejas en línea con los bíceps.",
-   "Baja con control hasta que las manos vuelvan a la altura de los hombros."
-  ]
- },
- "pike-push-up": {
-  "name": "Flexiones en pica",
-  "instructions": [
-   "Apoya las dos manos en el suelo a la anchura de los hombros y sube la cadera hasta formar una V invertida.",
-   "Mantén las piernas largas, los talones hacia el suelo y la cabeza colgando entre los brazos.",
-   "Activa el tronco para que la pica no se hunda.",
-   "Flexiona los codos a unos 45 grados del cuerpo y baja la cabeza hacia el suelo.",
-   "Detente cuando la cabeza esté cerca de las manos sin dejar caer los hombros.",
-   "Empuja con las palmas hasta estirar los brazos y vuelve a la pica."
-  ]
- },
- "lat-pulldown": {
-  "name": "Jalón al pecho",
-  "instructions": [
-   "Engancha una barra ancha a la polea alta y ajusta el rodillo de los muslos para que quede firme.",
-   "Siéntate y agarra la barra con las palmas hacia adelante y las manos bastante por fuera de los hombros.",
-   "Siéntate erguido con una ligera inclinación hacia atrás y los brazos totalmente extendidos.",
-   "Baja las escápulas antes de doblar los codos.",
-   "Lleva la barra por delante de la cabeza hasta justo por debajo de la barbilla y haz una pausa con los dorsales contraídos.",
-   "Deja que la barra suba despacio hasta extender los brazos por completo y repite."
-  ]
- },
- "band-kneeling-pulldown": {
-  "name": "Jalón de rodillas con banda elástica",
-  "instructions": [
-   "Fija una banda cerrada a un anclaje firme por encima de la cabeza, como el travesaño del rack que se ve en la animación, y agarra un lado de la banda con cada mano.",
-   "Arrodíllate a una distancia que dé tensión a la banda con los brazos totalmente extendidos hacia arriba y hacia fuera.",
-   "Lleva los dos codos hacia abajo y ligeramente hacia atrás, hacia las costillas, guiando el movimiento con los codos y no con las manos.",
-   "Baja y junta las escápulas al final del recorrido, sintiendo la contracción completa de los dorsales.",
-   "Vuelve despacio a la posición inicial en 2 o 3 segundos, resistiendo la banda durante toda la subida.",
-   "Repite de 10 a 15 veces, priorizando una contracción fuerte del dorsal abajo en cada repetición."
-  ]
- },
- "front-plank": {
-  "name": "Plancha frontal sobre antebrazos",
-  "instructions": [
-   "Túmbate boca abajo con los codos justo debajo de los hombros y las palmas apoyadas en el suelo.",
-   "Apoya las puntas de los pies y separa los pies aproximadamente a la anchura de las caderas.",
-   "Contrae los abdominales y los glúteos para mantener firme el tronco.",
-   "Empuja el suelo con los antebrazos y las puntas de los pies para despegar las caderas y las rodillas.",
-   "Mantén la línea recta de la cabeza a los talones y respira con regularidad. Alarga el cuello y mantén las costillas bajas.",
-   "Apoya las rodillas y las caderas en el suelo con control al terminar la serie."
+   "Ponte a cuatro patas con las manos más abiertas que los hombros y las puntas de los pies apoyadas en el suelo.",
+   "Extiende ambas piernas hasta una plancha alta para que el cuerpo forme una línea de la cabeza a los talones.",
+   "Mira al suelo, bloquea los codos y activa el tronco antes de bajar.",
+   "Flexiona los codos y deja que el pecho baje mientras las escápulas se deslizan sobre la caja torácica.",
+   "Detente cuando la parte superior de los brazos quede más o menos paralela al suelo o el pecho esté cerca del suelo.",
+   "Empuja el suelo hasta extender los codos y que el pecho vuelva al inicio."
   ]
  },
  "bodyweight-knee-push-ups": {
@@ -252,6 +168,802 @@
    "Empuja con las palmas hasta extender por completo los brazos y prepárate para la siguiente repetición."
   ]
  },
+ "barbell-overhead-press": {
+  "name": "Press de hombros con barra",
+  "instructions": [
+   "Ponte de pie con los pies a la anchura de los hombros y apoya la barra en la parte delantera de los hombros, justo debajo del mentón.",
+   "Agarra la barra algo más abierto que los hombros, con las muñecas alineadas sobre los codos.",
+   "Activa el core, aprieta los glúteos y toma una buena bocanada de aire para fijar el torso.",
+   "Empuja la barra en línea recta hacia arriba con los hombros y los tríceps, llevando la cabeza ligeramente hacia atrás.",
+   "Bloquea los brazos arriba, con la barra sobre el centro del pie y los bíceps cerca de las orejas.",
+   "Baja la barra con control hasta la parte delantera de los hombros, recupera el aire y repite."
+  ]
+ },
+ "dumbbell-lateral-raise": {
+  "name": "Elevación lateral con mancuernas",
+  "instructions": [
+   "Ponte de pie con la espalda erguida y una mancuerna en cada mano, con los brazos a los lados y las palmas mirando hacia los muslos.",
+   "Flexiona ligeramente los codos y mantén esa flexión fija durante toda la serie.",
+   "Activa el core, lleva los hombros hacia atrás y abajo, y evita cualquier balanceo del tronco.",
+   "Eleva ambas mancuernas hacia los lados en un arco amplio hasta que los brazos lleguen a la altura de los hombros.",
+   "Haz una breve pausa arriba con las muñecas, los codos y los hombros más o menos en línea recta.",
+   "Baja las mancuernas con control en 2 a 3 segundos hasta el inicio, resistiendo la tensión todo el recorrido."
+  ],
+  "pair": true
+ },
+ "dumbbell-seated-overhead-press": {
+  "name": "Press de hombros sentado con mancuernas",
+  "instructions": [
+   "Siéntate en un banco con respaldo y una mancuerna en cada mano apoyada sobre los muslos.",
+   "Impulsa las mancuernas con los muslos hasta la altura de los hombros, con las palmas hacia delante y los codos flexionados a unos 90 grados.",
+   "Activa el core, apoya bien los pies y presiona la espalda con firmeza contra el respaldo.",
+   "Empuja las dos mancuernas hacia arriba y ligeramente hacia dentro hasta casi extender los brazos, sin que se toquen.",
+   "Baja las mancuernas con control a la posición inicial, con los codos abiertos hacia los lados más o menos a la altura de los hombros.",
+   "Haz una breve pausa abajo, recupera el aire y repite las repeticiones indicadas."
+  ],
+  "pair": true
+ },
+ "standing-dumbbell-overhead-press": {
+  "name": "Press de hombros de pie con mancuernas",
+  "instructions": [
+   "Ponte de pie con los pies más o menos a la anchura de los hombros y una mancuerna en cada mano.",
+   "Sube las mancuernas a la altura de los hombros y gira las palmas hacia delante.",
+   "Activa el tronco para que las costillas se mantengan abajo y la zona lumbar no se hunda.",
+   "Empuja las dos mancuernas hacia arriba hasta extender los codos, sin que choquen.",
+   "Baja las dos mancuernas a los hombros con control.",
+   "Mantén la cabeza quieta y la trayectoria vertical mientras repites."
+  ],
+  "pair": true
+ },
+ "dumbbell-rear-delt-fly": {
+  "name": "Aperturas posteriores con mancuernas",
+  "instructions": [
+   "Ponte de pie, erguido, con una mancuerna en cada mano y flexiona la cadera hasta que el tronco quede inclinado unos 45 grados respecto al suelo.",
+   "Deja que las mancuernas cuelguen bajo los hombros con agarre prono, las palmas hacia las piernas y los codos ligeramente flexionados.",
+   "Activa el core, mantén la espalda plana y fija esa ligera flexión de codos durante toda la serie.",
+   "Abre los brazos hacia los lados en un arco amplio, guiando con los codos hacia el techo.",
+   "Aprieta el deltoides posterior y la parte media de la espalda en la parte alta del movimiento, con una breve pausa.",
+   "Baja las mancuernas con control en 2 o 3 segundos hasta la posición inicial colgando."
+  ],
+  "pair": true
+ },
+ "arnold-press": {
+  "name": "Press Arnold",
+  "instructions": [
+   "Coloca un banco regulable en posición vertical y siéntate con la espalda plana contra el respaldo.",
+   "Lleva dos mancuernas a la altura de los hombros con las palmas mirando hacia la cara y los codos delante del cuerpo.",
+   "Activa el core y mantén las costillas abajo antes de la primera repetición.",
+   "Empuja las mancuernas por encima de la cabeza mientras giras los antebrazos para que las palmas terminen mirando al frente.",
+   "Detente justo antes de bloquear los codos y mantén brevemente la posición alta.",
+   "Invierte la rotación mientras bajas las mancuernas a la posición inicial."
+  ],
+  "pair": true
+ },
+ "cable-low-single-arm-lateral-raise": {
+  "name": "Elevación lateral a una mano en polea baja",
+  "instructions": [
+   "Coloca la polea en su posición más baja y engancha un asa simple.",
+   "Ponte de lado a la columna de peso, de modo que el brazo que trabaja sea el más alejado de la polea.",
+   "Cruza el brazo por delante del cuerpo y sujeta el asa con agarre neutro, con el pecho alto y la cadera nivelada.",
+   "Activa el abdomen y presiona el suelo con ambos pies.",
+   "Eleva el brazo que trabaja hacia el lado con una ligera flexión del codo hasta que quede paralelo al suelo.",
+   "Mantén un segundo, baja despacio cruzando de nuevo por delante del cuerpo, termina la serie y cambia de brazo."
+  ]
+ },
+ "cable-seated-rope-face-pull": {
+  "name": "Face pull sentado en polea con cuerda",
+  "instructions": [
+   "Coloca la polea por encima de la cabeza y engancha una cuerda; luego siéntate en el suelo de cara a la columna de peso.",
+   "Sujeta la cuerda con las palmas enfrentadas y los brazos extendidos en diagonal hacia arriba, con las manos por encima de la cabeza y el cable en tensión.",
+   "Siéntate erguido con los pies apoyados, activa el core y empieza sin holgura en el cable.",
+   "Tira de la cuerda hacia la frente con los codos abiertos y altos, guiando con los brazos.",
+   "Separa los extremos de la cuerda y aprieta con fuerza el deltoides posterior y la espalda alta al final del tirón.",
+   "Deja que la cuerda vuelva despacio al inicio en 2 segundos y haz de 12 a 20 repeticiones."
+  ]
+ },
+ "machine-lateral-raise": {
+  "name": "Elevación lateral en máquina",
+  "instructions": [
+   "Ajusta la resistencia de la máquina y colócate de pie con los agarres a los lados.",
+   "Mantén el cuerpo erguido, con los pies apoyados en el suelo y más o menos a la anchura de las caderas.",
+   "Sujeta un agarre con cada mano, con una ligera flexión en los codos.",
+   "Relaja el agarre y deja que los hombros bajen, lejos de las orejas.",
+   "Eleva ambos brazos hacia los lados por encima de la altura de los hombros hasta formar una V, y haz una pausa.",
+   "Baja despacio hasta el inicio y repite."
+  ]
+ },
+ "reverse-pec-deck": {
+  "name": "Pec deck inverso",
+  "instructions": [
+   "Ajusta la altura del asiento para que los agarres queden a la altura de los hombros y elige una carga ligera.",
+   "Siéntate de cara a la máquina con el pecho contra el respaldo y los pies planos en el suelo.",
+   "Toma un agarre con cada mano, en prono o neutro, y mantén una flexión fija en los codos.",
+   "Lleva los dos brazos hacia fuera y hacia atrás hasta que lleguen más o menos a la altura de los hombros, en línea con el torso.",
+   "Mantén la posición final un instante sin encoger los hombros ni adelantar la cabeza.",
+   "Devuelve los agarres despacio y con control al inicio, y repite."
+  ]
+ },
+ "dumbbell-front-raise": {
+  "name": "Elevación frontal con mancuernas",
+  "instructions": [
+   "Ponte de pie con la espalda erguida y una mancuerna en cada mano colgando a los lados de los muslos, con las palmas mirando hacia dentro.",
+   "Separa los pies a la anchura de los hombros, activa el core y lleva los hombros hacia abajo y atrás.",
+   "Eleva ambas mancuernas a la vez en un arco hacia delante, dejando que los codos se flexionen a medida que suben.",
+   "Detén la subida cuando las mancuernas lleguen más o menos a la altura de la cabeza, con los brazos cerca de la altura de los hombros.",
+   "Haz una breve pausa arriba con las mancuernas niveladas, manteniendo la tensión en el deltoides anterior.",
+   "Baja las mancuernas despacio hasta los lados de los muslos y continúa con la siguiente repetición."
+  ],
+  "pair": true
+ },
+ "band-overhead-press": {
+  "name": "Press de hombros con banda elástica",
+  "instructions": [
+   "Pisa el centro de una banda elástica con los pies a la anchura de los hombros.",
+   "Toma un asa o la propia banda con cada mano y llévalas a la altura de los hombros, con las palmas hacia delante.",
+   "Activa los abdominales y aprieta los glúteos para que las costillas se mantengan abajo.",
+   "Empuja las dos manos hacia arriba, separando los brazos de los costados y extendiendo los codos.",
+   "Termina erguido, con las orejas en línea con los bíceps.",
+   "Baja con control hasta que las manos vuelvan a la altura de los hombros."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Elevación lateral con banda elástica",
+  "instructions": [
+   "Pisa la banda por el centro con los pies a la anchura de los hombros y sujeta un asa en cada mano a los lados.",
+   "Mantén una ligera flexión en los codos y las palmas mirando hacia los muslos al comenzar el movimiento.",
+   "Conserva esa flexión mientras elevas ambos brazos hacia los lados hasta que las manos lleguen a la altura de los hombros, guiando con los codos.",
+   "Haz una breve pausa arriba, notando cómo se contraen los deltoides laterales con la tensión máxima de la banda.",
+   "Baja los brazos con control en una fase excéntrica de 2 a 3 segundos, resistiendo la banda todo el recorrido.",
+   "Haz de 12 a 15 repeticiones, priorizando la técnica estricta sobre la tensión de la banda."
+  ]
+ },
+ "band-high-face-pull": {
+  "name": "Face pull alto con banda elástica",
+  "instructions": [
+   "Ancla una banda por encima de la cabeza y sujeta ambos extremos con las palmas hacia el suelo.",
+   "Retrocede hasta que la banda tenga tensión con los brazos totalmente extendidos y ponte erguido con los pies al ancho de los hombros.",
+   "Tira de ambas manos hacia la cara, guiando con los codos y manteniéndolos a la altura de los hombros o por encima.",
+   "Junta las escápulas al final del tirón y siente cómo trabajan el deltoides posterior y la espalda media.",
+   "Vuelve despacio a la posición inicial en 2 o 3 segundos, manteniendo la tensión en la banda en todo momento.",
+   "Haz de 12 a 20 repeticiones, dando prioridad a una contracción limpia sobre una banda muy dura."
+  ]
+ },
+ "pike-push-up": {
+  "name": "Flexiones en pica",
+  "instructions": [
+   "Apoya las dos manos en el suelo a la anchura de los hombros y sube la cadera hasta formar una V invertida.",
+   "Mantén las piernas largas, los talones hacia el suelo y la cabeza colgando entre los brazos.",
+   "Activa el tronco para que la pica no se hunda.",
+   "Flexiona los codos a unos 45 grados del cuerpo y baja la cabeza hacia el suelo.",
+   "Detente cuando la cabeza esté cerca de las manos sin dejar caer los hombros.",
+   "Empuja con las palmas hasta estirar los brazos y vuelve a la pica."
+  ]
+ },
+ "cable-rope-pushdown": {
+  "name": "Extensión de tríceps en polea con cuerda",
+  "instructions": [
+   "Pon la polea en la posición más alta, engancha una cuerda y sujeta ambos extremos con las palmas enfrentadas.",
+   "Acércate a la columna de peso y pega los codos a las costillas, con los antebrazos inclinados hacia arriba y las manos cerca de la parte baja del pecho.",
+   "Empuja los dos extremos de la cuerda hacia abajo estirando los codos hasta bloquear los brazos por completo.",
+   "Separa los extremos de la cuerda al terminar de estirar los codos, de modo que acabes con las manos junto a los muslos.",
+   "Deja que la cuerda suba despacio durante 2 segundos y detente cuando las manos estén cerca de la parte baja del pecho, por encima de los codos.",
+   "Haz de 10 a 15 repeticiones con una ligera inclinación hacia delante, sin dejar que los codos se separen de las costillas."
+  ]
+ },
+ "dumbbell-skullcrusher": {
+  "name": "Press francés tumbado con mancuernas",
+  "instructions": [
+   "Túmbate en un banco plano con una mancuerna en cada mano, los brazos extendidos por encima del pecho y las palmas enfrentadas.",
+   "Apoya los pies en el suelo y lleva las escápulas atrás y abajo contra el banco.",
+   "Mantén los brazos fijos en vertical con los codos apuntando al techo.",
+   "Baja las mancuernas despacio hacia los lados de la frente doblando solo los codos.",
+   "Haz una breve pausa cuando las mancuernas lleguen a la altura de las orejas y notes un estiramiento profundo en el tríceps.",
+   "Estira los codos para subir las mancuernas a la posición inicial y aprieta el tríceps."
+  ],
+  "pair": true
+ },
+ "cable-rope-overhead-tricep-extension": {
+  "name": "Extensión de tríceps por encima de la cabeza en polea con cuerda",
+  "instructions": [
+   "Engancha una cuerda en una polea alta y elige un peso moderado.",
+   "Sujeta ambos extremos con agarre neutro y gírate de espaldas a la columna de peso.",
+   "Colócate en posición de tijera y lleva la cuerda detrás de la cabeza con los codos flexionados.",
+   "Inclínate ligeramente hacia delante desde la cadera y activa el abdomen.",
+   "Estira los codos para llevar la cuerda hacia delante y un poco hacia fuera.",
+   "Detente justo antes del bloqueo y vuelve al estiramiento con control."
+  ]
+ },
+ "cable-bar-pushdown": {
+  "name": "Extensión de tríceps en polea con barra",
+  "instructions": [
+   "Coloca la polea en la posición más alta, engancha una barra recta y agárrala con agarre prono al ancho de los hombros.",
+   "Acércate a la columna de peso y pega los codos a las costillas, con los antebrazos inclinados hacia arriba en dirección al pecho.",
+   "Extiende los codos para empujar la barra hacia abajo en arco hacia los muslos, con los brazos estables.",
+   "Aprieta con fuerza el tríceps abajo, con los brazos rectos y la barra cerca de los muslos.",
+   "Deja que la barra suba despacio durante 2 segundos y detente cuando los antebrazos queden inclinados hacia arriba en dirección al pecho.",
+   "Repite de 10 a 15 veces, con una ligera inclinación del torso hacia delante constante y sin usar el peso corporal para bajar la barra."
+  ]
+ },
+ "ez-bar-skullcrusher": {
+  "name": "Press francés tumbado con barra Z",
+  "instructions": [
+   "Túmbate en un banco plano con ambos pies en el suelo y sujeta la barra Z por encima de la línea de los hombros, ligeramente hacia la cabeza.",
+   "Agarra las secciones anguladas interiores con agarre prono, con las palmas hacia fuera.",
+   "Mantén los brazos estables y ligeramente inclinados hacia la cabeza.",
+   "Flexiona ambos codos y baja la barra en arco hasta que quede justo detrás de la coronilla.",
+   "Extiende los codos y devuelve la barra a la posición por encima de la línea de los hombros, ligeramente hacia la cabeza, sin bloquear de golpe.",
+   "Mantén la cabeza, la espalda y la cadera apoyadas en el banco en cada repetición."
+  ]
+ },
+ "barbell-close-grip-bench-press": {
+  "name": "Press de banca con barra y agarre cerrado",
+  "instructions": [
+   "Túmbate en el banco con los ojos bajo la barra y los pies bien apoyados en el suelo para tener una base estable.",
+   "Agarra la barra con las manos más o menos al ancho de los hombros, algo más cerradas que en tu press de banca habitual.",
+   "Lleva las escápulas atrás y abajo y desengancha la barra con los brazos extendidos sobre el pecho.",
+   "Baja la barra despacio hasta la parte baja del pecho con los codos pegados al cuerpo, a unos 30 a 45 grados.",
+   "Haz una breve pausa en el pecho con las muñecas alineadas sobre los codos y todo el cuerpo en tensión.",
+   "Empuja la barra hacia arriba con el tríceps hasta bloquear los brazos por completo."
+  ]
+ },
+ "machine-tricep-extension": {
+  "name": "Extensión de tríceps en máquina",
+  "instructions": [
+   "Ajusta el asiento para que los brazos descansen planos sobre el cojín y los hombros se mantengan abajo.",
+   "Siéntate con la espalda contra el respaldo y los pies apoyados en el suelo.",
+   "Toma los agarres con agarre neutro (palmas enfrentadas) y empieza con los codos flexionados.",
+   "Activa el abdomen para que la zona lumbar se quede pegada al respaldo.",
+   "Exhala y estira los codos para empujar los agarres hacia delante.",
+   "Detente justo antes del bloqueo, vuelve despacio y repite."
+  ]
+ },
+ "dumbbell-seated-overhead-tricep-extension": {
+  "name": "Extensión de tríceps por encima de la cabeza en posición sentada con mancuerna",
+  "instructions": [
+   "Siéntate en un banco plano sin respaldo y sujeta una mancuerna en vertical con las dos manos alrededor del mango, entre los discos.",
+   "Sube la mancuerna por encima de la cabeza con los codos ligeramente flexionados y cerca de las orejas.",
+   "Activa el core y mantén la espalda erguida durante toda la serie.",
+   "Baja la mancuerna despacio por detrás de la cabeza doblando solo los codos hasta notar un estiramiento profundo en el tríceps.",
+   "Haz una breve pausa en el estiramiento, con los brazos quietos y apuntando hacia arriba.",
+   "Estira los codos para subir de nuevo la mancuerna por encima de la cabeza y aprieta con fuerza el tríceps arriba."
+  ]
+ },
+ "band-tricep-kickbacks": {
+  "name": "Patada de tríceps con banda elástica",
+  "instructions": [
+   "Pisa la parte central de una banda cerrada con los pies al ancho de la cadera y sujeta un extremo con cada mano.",
+   "Inclínate desde la cadera hasta que el torso quede a unos 45 grados respecto al suelo, con la columna larga.",
+   "Mantén los dos brazos junto al torso y por detrás de él, casi horizontales, con los codos flexionados más de 90 grados y las manos cerca de las costillas bajas.",
+   "Estira los dos codos hasta que los brazos queden rectos y la banda tensa detrás de ti.",
+   "Haz una breve pausa en el bloqueo sin elevar los brazos ni encoger los hombros.",
+   "Flexiona los codos con control para volver al inicio y repite."
+  ]
+ },
+ "diamond-push-ups": {
+  "name": "Flexiones con agarre cerrado",
+  "instructions": [
+   "Colócate en plancha alta con las palmas juntas bajo el pecho y los dedos hacia delante.",
+   "Junta los pies y alinea el cuerpo en una línea larga de la cabeza a los talones.",
+   "Activa el core y aprieta los glúteos para que la cadera no se salga de la línea en toda la repetición.",
+   "Baja el pecho hacia las manos manteniendo los codos pegados a las costillas.",
+   "Haz una breve pausa cuando el pecho quede justo por encima de las manos y notes el tríceps totalmente cargado.",
+   "Empuja con el tríceps hasta estirar los brazos por completo y repite."
+  ]
+ },
+ "bodyweight-triceps-extension": {
+  "name": "Extensión de tríceps con peso corporal",
+  "instructions": [
+   "Colócate en plancha en el suelo con las puntas de los pies apoyadas, los pies algo separados, los codos debajo de los hombros y los antebrazos y palmas planos mirando adelante.",
+   "Aprieta el abdomen y los glúteos para que el cuerpo forme una línea recta de la cabeza a los talones.",
+   "Presiona las palmas contra el suelo y estira los codos, elevando el pecho y la cadera a la vez.",
+   "Detente cuando los brazos estén rectos, con las manos en el suelo por delante de los hombros y el cuerpo todavía alineado.",
+   "Flexiona los codos despacio para volver a bajar la cabeza y el pecho hacia el suelo, manteniendo la cadera al mismo nivel que el torso.",
+   "Baja hasta apoyar los antebrazos planos en el suelo, vuelve a activar el bloque corporal y repite."
+  ]
+ },
+ "barbell-bent-over-row": {
+  "name": "Remo inclinado con barra",
+  "instructions": [
+   "Colócate con los pies a la anchura de los hombros y agarra la barra justo por fuera de las rodillas en supino, con las palmas mirando hacia delante en la posición colgada.",
+   "Inclínate desde la cadera con la espalda recta hasta que el torso quede a unos 45 grados del suelo.",
+   "Activa el core con fuerza y deja la barra colgando justo debajo de los hombros, con los brazos totalmente extendidos.",
+   "Sube la barra hasta la parte baja del abdomen con los codos a unos 45 grados del torso.",
+   "Junta las escápulas arriba y contrae del todo los dorsales y la espalda media.",
+   "Baja la barra con control, en 2 a 3 segundos, sin perder en ningún momento la posición de la espalda."
+  ]
+ },
+ "lat-pulldown": {
+  "name": "Jalón al pecho",
+  "instructions": [
+   "Engancha una barra ancha a la polea alta y ajusta el rodillo de los muslos para que quede firme.",
+   "Siéntate y agarra la barra con las palmas hacia adelante y las manos bastante por fuera de los hombros.",
+   "Siéntate erguido con una ligera inclinación hacia atrás y los brazos totalmente extendidos.",
+   "Baja las escápulas antes de doblar los codos.",
+   "Lleva la barra por delante de la cabeza hasta justo por debajo de la barbilla y haz una pausa con los dorsales contraídos.",
+   "Deja que la barra suba despacio hasta extender los brazos por completo y repite."
+  ]
+ },
+ "machine-seated-cable-row": {
+  "name": "Remo sentado en máquina de polea",
+  "instructions": [
+   "Siéntate en la máquina y apoya los pies contra la plataforma con las rodillas ligeramente flexionadas.",
+   "Sujeta el agarre, mantén el tronco erguido o ligeramente reclinado y deja que la polea estire por completo los brazos.",
+   "Siéntate erguido con la espalda plana y lleva los omóplatos hacia abajo y atrás para fijar la posición inicial.",
+   "Lleva el agarre hacia la parte baja del pecho o la parte alta del abdomen empujando los codos hacia atrás, por detrás del cuerpo.",
+   "Aprieta con fuerza la zona media de la espalda al final de la tracción y haz una pausa de un tiempo completo antes de invertir el movimiento.",
+   "Deja que el agarre vuelva despacio hacia delante durante 2 a 3 segundos, resistiendo la polea en todo el recorrido."
+  ]
+ },
+ "cable-rope-pullover": {
+  "name": "Pullover en polea con cuerda",
+  "instructions": [
+   "Coloca una cuerda en una polea alta y elige una carga moderada.",
+   "Toma un extremo de la cuerda con cada mano en agarre neutro y da un paso atrás hasta tensar el cable.",
+   "Inclínate ligeramente desde la cadera, tensa el abdomen y lleva los brazos al frente a la altura de los hombros con los codos un poco flexionados.",
+   "Deprime las escápulas y tira de la cuerda hacia abajo en arco, hacia los muslos.",
+   "Termina con las manos junto a la cadera y mantén la contracción de los dorsales un instante.",
+   "Deja que la cuerda vuelva hacia delante con control hasta la altura de los hombros, nota cómo se estiran los dorsales y repite."
+  ]
+ },
+ "chest-supported-t-bar-row": {
+  "name": "Remo en barra T con el pecho apoyado",
+  "instructions": [
+   "Carga discos en el soporte del remo en barra T y ajusta la altura del acolchado de pecho.",
+   "Túmbate boca abajo con el pecho sobre el acolchado y los pies bien apoyados en la plataforma.",
+   "Sujeta las asas con agarre neutro o prono y estira los brazos.",
+   "Activa los abdominales y junta los omóplatos.",
+   "Lleva las asas hacia atrás hasta que los codos pasen la línea del tronco.",
+   "Baja la carga con control hasta un estiramiento completo y repite."
+  ]
+ },
+ "chest-supported-dumbbell-row": {
+  "name": "Remo con el pecho apoyado con mancuernas",
+  "instructions": [
+   "Coloca un banco ajustable a unos 45 grados y toma dos mancuernas.",
+   "Túmbate boca abajo sobre el respaldo con el pecho apoyado y los brazos colgando.",
+   "Sujeta las mancuernas con las palmas enfrentadas y las muñecas neutras.",
+   "Retrae las escápulas y lleva los codos por detrás del cuerpo.",
+   "Detente cuando los codos lleguen a la línea del torso o la pasen ligeramente.",
+   "Baja las mancuernas despacio hasta extender los brazos por completo y repite."
+  ],
+  "pair": true
+ },
+ "dumbbell-single-arm-row": {
+  "name": "Remo a una mano con mancuerna",
+  "instructions": [
+   "Colócate en posición escalonada con los dos pies en el suelo, inclínate hacia delante con la espalda plana y apoya la mano libre en un banco plano.",
+   "Sujeta una mancuerna con la mano contraria, con el brazo colgando recto por debajo del hombro.",
+   "Fija la espalda plana, activa el core y mantén la cadera orientada hacia el banco.",
+   "Lleva la mancuerna hacia el costado de las costillas empujando el codo hacia atrás pegado al cuerpo.",
+   "Aprieta el omóplato hacia la columna en la parte alta del remo y haz una breve pausa.",
+   "Baja la mancuerna despacio hasta extender del todo el brazo. Completa las repeticiones antes de cambiar de lado."
+  ]
+ },
+ "dumbbell-neutral-grip-bent-over-row": {
+  "name": "Remo inclinado con mancuernas y agarre neutro",
+  "instructions": [
+   "Colócate de pie con una mancuerna en cada mano y agarre neutro, con las palmas hacia dentro.",
+   "Inclínate desde la cadera con las rodillas un poco flexionadas hasta que el torso quede justo por encima de la horizontal.",
+   "Deja las mancuernas colgando bajo los hombros, con la espalda recta y el abdomen activado.",
+   "Lleva los dos codos hacia atrás y arriba hasta que los pesos lleguen a los lados de la cintura.",
+   "Junta las escápulas arriba sin encoger el cuello.",
+   "Baja las mancuernas con control hasta extender los brazos y repite."
+  ],
+  "pair": true
+ },
+ "pull-ups": {
+  "name": "Dominadas",
+  "instructions": [
+   "Estira los brazos y agarra una barra de dominadas fija con las palmas hacia delante y las manos algo más abiertas que los hombros.",
+   "Cuélgate con los brazos totalmente extendidos y activa los dorsales bajando las escápulas.",
+   "Activa el core, aprieta los glúteos y mantén los pies juntos para que el cuerpo forme una línea firme.",
+   "Sube llevando los codos hacia las costillas hasta que la barbilla supere la barra.",
+   "Haz una pausa breve arriba con la barbilla sobre la barra y aprieta dorsales y espalda alta.",
+   "Baja despacio, en 2 a 3 segundos, hasta un colgado completo antes de la siguiente repetición."
+  ]
+ },
+ "chin-ups": {
+  "name": "Dominadas supinas",
+  "instructions": [
+   "Sube los brazos y agarra la barra con las palmas hacia ti y las manos más o menos a la anchura de los hombros.",
+   "Cuélgate con los brazos totalmente extendidos, los hombros bajados lejos de las orejas y el core activado.",
+   "Sube llevando los codos hacia las costillas y guiando el movimiento con el pecho.",
+   "Sigue tirando hasta que la barbilla supere la barra y la parte alta del pecho quede cerca de ella.",
+   "Haz una breve pausa arriba y aprieta la espalda y los bíceps sin balancearte.",
+   "Baja despacio hasta quedar colgado por completo en 2 o 3 segundos y repite."
+  ]
+ },
+ "machine-neutral-row": {
+  "name": "Remo en máquina con agarre neutro",
+  "instructions": [
+   "Ajusta el apoyo para que quede sobre la parte alta del pecho, con los hombros justo por encima de la altura de los agarres.",
+   "Sujeta los dos agarres neutros con las palmas enfrentadas y extiende los brazos hacia delante con el pecho contra el apoyo.",
+   "Activa el core y presiona el pecho con firmeza contra el apoyo para fijar el torso.",
+   "Tira de los agarres hacia las costillas llevando los codos atrás y juntando las escápulas.",
+   "Haz una pausa al final de la tracción con los codos por detrás del cuerpo y nota cómo se contrae con fuerza la espalda media.",
+   "Baja los agarres despacio, en 2 a 3 segundos, hasta el estiramiento completo y repite sin despegar el pecho."
+  ]
+ },
+ "band-row": {
+  "name": "Remo con banda elástica",
+  "instructions": [
+   "Ancla una banda a la altura del pecho y sujeta las dos asas con los brazos estirados hacia delante.",
+   "Da un paso atrás hasta que la banda tenga tensión con los brazos extendidos y ponte erguido con los pies a la anchura de los hombros.",
+   "Lleva las dos asas hacia las costillas, con los codos pegados a los costados.",
+   "Junta los omóplatos al final de la tracción, notando cómo trabaja la zona media de la espalda.",
+   "Devuelve las manos despacio hacia delante durante 2 a 3 segundos, resistiendo la tensión de la banda en todo el recorrido.",
+   "Haz de 10 a 15 repeticiones, priorizando la contracción de la espalda sobre la velocidad de la tracción."
+  ]
+ },
+ "band-kneeling-pulldown": {
+  "name": "Jalón de rodillas con banda elástica",
+  "instructions": [
+   "Fija una banda cerrada a un anclaje firme por encima de la cabeza, como el travesaño del rack que se ve en la animación, y agarra un lado de la banda con cada mano.",
+   "Arrodíllate a una distancia que dé tensión a la banda con los brazos totalmente extendidos hacia arriba y hacia fuera.",
+   "Lleva los dos codos hacia abajo y ligeramente hacia atrás, hacia las costillas, guiando el movimiento con los codos y no con las manos.",
+   "Baja y junta las escápulas al final del recorrido, sintiendo la contracción completa de los dorsales.",
+   "Vuelve despacio a la posición inicial en 2 o 3 segundos, resistiendo la banda durante toda la subida.",
+   "Repite de 10 a 15 veces, priorizando una contracción fuerte del dorsal abajo en cada repetición."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Jalón con brazos rectos con banda elástica",
+  "instructions": [
+   "Ancla en alto una banda elástica cerrada y colócate de pie frente al anclaje con los pies más o menos a la anchura de la cadera.",
+   "Sujeta un tramo con cada mano con los brazos extendidos hacia delante y arriba, y los codos casi rectos.",
+   "Inclínate ligeramente desde la cadera, baja los hombros alejándolos de las orejas y activa el core.",
+   "Lleva las dos manos hacia abajo en arco hacia la cadera empujando los brazos hacia atrás, sin doblar los codos.",
+   "Haz una pausa cuando las manos lleguen a los lados de los muslos y los dorsales estén contraídos.",
+   "Devuelve las manos hacia delante y arriba por el mismo recorrido, sin soltar la banda con ninguna de las dos manos."
+  ]
+ },
+ "backpack-row": {
+  "name": "Remo con mochila",
+  "instructions": [
+   "Llena una mochila resistente y luego inclínate desde la cadera hasta que el tronco quede cerca de 45 grados, con la espalda larga y plana.",
+   "Sujeta los extremos opuestos de la mochila para que quede horizontal, con las correas colgando por debajo y los brazos largos.",
+   "Activa el tronco y mantén una ligera flexión en las dos rodillas.",
+   "Lleva la mochila hacia la cintura empujando los codos hacia atrás y apretando los omóplatos.",
+   "Haz una pausa arriba sin encoger los hombros hacia las orejas.",
+   "Baja la mochila hasta estirar los brazos y repite."
+  ]
+ },
+ "supermans": {
+  "name": "Superman",
+  "instructions": [
+   "Túmbate boca abajo en una colchoneta con los brazos extendidos por encima de la cabeza y las piernas rectas.",
+   "Activa el core y contrae los glúteos antes de despegarte del suelo.",
+   "Eleva a la vez los brazos, el pecho y las piernas.",
+   "Mantén la posición de uno a dos segundos y contrae con firmeza la zona lumbar y los glúteos.",
+   "Vuelve al suelo despacio, en dos a tres segundos, con el cuello alineado con la columna.",
+   "Haz de diez a quince repeticiones. Prioriza la contracción y una subida controlada sobre la altura."
+  ]
+ },
+ "prone-swimmers": {
+  "name": "Nadadores boca abajo",
+  "instructions": [
+   "Empieza tumbado boca abajo sobre una esterilla o directamente en el suelo, con ambas piernas extendidas y ligeramente separadas y la frente orientada hacia abajo.",
+   "Extiende ambos brazos rectos por encima de la cabeza siguiendo el suelo, con las palmas hacia abajo y separados aproximadamente al ancho de los hombros.",
+   "Lleva ambos brazos hacia fuera y hacia abajo en arcos amplios, tirando de las escápulas hacia abajo por la espalda, hasta que las manos lleguen a los lados de las caderas mientras flexionas los codos y giras las palmas hacia arriba.",
+   "Cuando ambas manos estén cerca de las caderas, invierte el sentido del movimiento.",
+   "Devuelve los dos brazos juntos por encima de la cabeza, estirando los codos y girando las palmas hacia abajo, con un movimiento fluido y controlado mientras las piernas y el tronco permanecen quietos.",
+   "Termina con ambos brazos extendidos por encima de la cabeza sobre el suelo y apoya la cabeza para descansar antes de la siguiente serie."
+  ]
+ },
+ "dumbbell-curl": {
+  "name": "Curl de bíceps con mancuernas",
+  "instructions": [
+   "Ponte de pie, erguido, con una mancuerna en cada mano a los costados y las palmas hacia delante.",
+   "Separa los pies a la anchura de los hombros, activa el core y lleva los hombros atrás y abajo.",
+   "Sube ambas mancuernas hacia los hombros flexionando los codos, con la parte superior de los brazos pegada a los costados.",
+   "Aprieta fuerte el bíceps arriba en una breve pausa, con las mancuernas delante de la parte alta del pecho y los antebrazos inclinados hacia arriba.",
+   "Baja las mancuernas despacio hasta la extensión completa de los brazos en 2 a 3 segundos.",
+   "Recoloca abajo con los brazos estirados y los hombros en posición, y continúa con la siguiente repetición."
+  ],
+  "pair": true
+ },
+ "dumbbell-hammer-curl": {
+  "name": "Curl martillo con mancuernas",
+  "instructions": [
+   "Ponte de pie, erguido, con una mancuerna en cada mano, los brazos a los costados y las palmas hacia los muslos.",
+   "Mantén los codos pegados a las costillas y los hombros atrás y abajo durante toda la serie.",
+   "Sube ambas mancuernas flexionando solo el codo, con las palmas enfrentadas en todo momento.",
+   "Aprieta fuerte arriba, con las mancuernas justo por debajo de la altura de los hombros y las muñecas rectas y firmes.",
+   "Baja los pesos con control en 2 a 3 segundos hasta tener los brazos totalmente estirados.",
+   "Haz una breve pausa abajo con los codos extendidos y vuelve a subir en la siguiente repetición."
+  ],
+  "pair": true
+ },
+ "barbell-curl": {
+  "name": "Curl con barra",
+  "instructions": [
+   "Ponte de pie y erguido con los pies al ancho de los hombros y agarra la barra en supino al ancho de los hombros, con los brazos totalmente extendidos.",
+   "Pega los codos a los costados y tensa el core para que el torso no se balancee hacia atrás.",
+   "Sube la barra flexionando solo los codos, con los brazos fijos.",
+   "Contrae con fuerza el bíceps arriba, con la barra cerca de la parte delantera de los hombros.",
+   "Baja la barra despacio, en 2 a 3 segundos, resistiendo hasta la extensión completa.",
+   "Haz una pausa abajo con los brazos totalmente rectos y repite con repeticiones limpias y controladas."
+  ]
+ },
+ "ez-bar-preacher-curl": {
+  "name": "Curl en banco Scott con barra Z",
+  "instructions": [
+   "Ajusta el banco Scott para que el cojín superior quede justo debajo de las axilas, con el pecho apoyado contra él.",
+   "Agarra la barra Z por las empuñaduras anguladas exteriores, con las palmas hacia arriba y los brazos casi extendidos sobre el cojín.",
+   "Sube la barra hacia los hombros flexionando solo los codos, con la parte superior de los brazos fija sobre el cojín.",
+   "Aprieta fuerte el bíceps arriba sin dejar que los codos se adelanten fuera del banco.",
+   "Baja la barra despacio en 2 a 3 segundos hasta que los brazos queden casi extendidos abajo.",
+   "Detente justo antes del bloqueo completo para mantener la tensión en el bíceps y vuelve a subir en la siguiente repetición."
+  ]
+ },
+ "cable-bar-curl": {
+  "name": "Curl en polea con barra",
+  "instructions": [
+   "Coloca una barra ancha de extremos inclinados en la polea baja y agarra la parte central recta en supino, más o menos al ancho de los hombros.",
+   "Da un paso atrás para que el cable tenga tensión con los brazos extendidos y ponte erguido con los codos pegados a las costillas.",
+   "Sube la barra hacia los hombros flexionando solo los codos, con los brazos fijos.",
+   "Contrae con fuerza el bíceps arriba, con la barra a pocos centímetros de la clavícula.",
+   "Baja la barra despacio, en 2 a 3 segundos, resistiendo la tensión del cable hasta la extensión completa.",
+   "Recoloca la postura y haz de 10 a 15 repeticiones controladas sin ayudarte con la espalda ni la cadera."
+  ]
+ },
+ "cable-rope-hammer-curl": {
+  "name": "Curl martillo en polea con cuerda",
+  "instructions": [
+   "Engancha una cuerda a la polea baja y selecciona un peso ligero.",
+   "Ponte de pie frente a la columna de peso con los pies más o menos a la anchura de los hombros.",
+   "Toma un extremo de la cuerda con cada mano, con las palmas enfrentadas.",
+   "Pega los codos a los costados y activa el abdomen.",
+   "Sube la cuerda hacia los hombros con las muñecas neutras.",
+   "Aprieta arriba y baja hasta que los brazos queden casi estirados."
+  ]
+ },
+ "dumbbell-incline-curl": {
+  "name": "Curl inclinado con mancuernas",
+  "instructions": [
+   "Coloca un banco a unos 60 grados de inclinación y siéntate apoyado, con una mancuerna colgando de cada mano.",
+   "Deja los brazos totalmente extendidos hacia abajo, con las palmas hacia delante, y lleva las escápulas atrás contra el banco.",
+   "Mantén los codos pegados a los costados y no dejes que se vayan hacia delante al iniciar la repetición.",
+   "Sube ambas mancuernas flexionando solo el codo y apretando el bíceps mientras suben los pesos.",
+   "Detén el curl justo antes de que los codos se adelanten y aprieta fuerte en una breve pausa arriba.",
+   "Baja las mancuernas con control en 2 a 3 segundos hasta la posición inicial, con el bíceps totalmente estirado."
+  ],
+  "pair": true
+ },
+ "machine-preacher-curl": {
+  "name": "Curl Scott en máquina",
+  "instructions": [
+   "Ajusta la altura del asiento para que las axilas queden apoyadas en la parte alta del cojín.",
+   "Siéntate con el pecho contra el apoyo y los pies planos en el suelo.",
+   "Toma las empuñaduras con agarre supino y apoya la parte superior de los brazos plana sobre el cojín.",
+   "Estira los brazos hasta la posición inicial sin bloquear del todo los codos.",
+   "Sube las empuñaduras hacia los hombros y aprieta arriba.",
+   "Baja con control hasta la posición estirada y repite."
+  ]
+ },
+ "bayesian-curl": {
+  "name": "Curl bayesiano",
+  "instructions": [
+   "Coloca un agarre simple en la polea más baja y elige un peso ligero.",
+   "Ponte de espaldas a la columna de placas y toma el agarre con la palma hacia delante.",
+   "Avanza hasta que el codo que trabaja quede por detrás de las costillas y las placas seleccionadas sigan ligeramente levantadas abajo.",
+   "Tensa el abdomen e inclínate un poco hacia delante en posición de tijera.",
+   "Flexiona el codo para llevar el agarre hacia el hombro sin dejar que el codo se adelante.",
+   "Baja con control hasta volver al estiramiento, termina la serie y cambia de brazo."
+  ]
+ },
+ "zottman-curl": {
+  "name": "Curl Zottman",
+  "instructions": [
+   "Ponte de pie, erguido, con una mancuerna en cada mano y los pies a la anchura de los hombros.",
+   "Deja los brazos colgando a los costados con las palmas hacia delante.",
+   "Sube ambas mancuernas hasta los hombros con los codos pegados a las costillas.",
+   "Cerca del final de la subida, gira ambos antebrazos desde las palmas arriba, pasando por neutro, y en parte hacia un agarre prono.",
+   "Baja las mancuernas despacio y con control, con los antebrazos girados en parte hacia un agarre prono.",
+   "Abajo, vuelve a girar las palmas hacia arriba y repite."
+  ],
+  "pair": true
+ },
+ "band-curl": {
+  "name": "Curl con banda elástica",
+  "instructions": [
+   "Pisa el centro de la banda con los pies al ancho de los hombros y sujeta un asa en cada mano a los costados.",
+   "Mantén los codos pegados a las costillas y las palmas hacia delante en la parte baja de la repetición.",
+   "Sube las dos manos hacia los hombros contrayendo el bíceps, con los codos fijos.",
+   "Haz una breve pausa arriba con el bíceps totalmente contraído, notando la tensión máxima de la banda.",
+   "Baja las dos asas a los costados con control, en aproximadamente un segundo.",
+   "Haz de 10 a 15 repeticiones y céntrate en la contracción de arriba más que en la velocidad del movimiento."
+  ]
+ },
+ "backpack-curls": {
+  "name": "Curl con mochila",
+  "instructions": [
+   "Llena una mochila resistente con la carga bien repartida y ponte de pie y erguido con los pies más o menos al ancho de la cadera.",
+   "Junta las dos correas en una mano para que la mochila cuelgue junto al muslo.",
+   "Mantén el torso quieto y el codo que trabaja pegado al costado.",
+   "Lleva la mochila hacia el hombro flexionando el codo, sin balancear la cadera.",
+   "Contrae arriba y baja la mochila hasta que el brazo quede casi recto.",
+   "Termina la serie y cambia de mano si trabajas un lado cada vez."
+  ]
+ },
+ "barbell-squat": {
+  "name": "Sentadilla trasera con barra",
+  "instructions": [
+   "Ajusta la barra en el rack a la altura aproximada del pecho. Colócate debajo y apóyala sobre la parte alta de la espalda.",
+   "Agarra la barra con las manos algo más separadas que los hombros y activa el core. Saca la barra del rack y da un paso atrás.",
+   "Coloca los pies al ancho de los hombros, con las puntas algo hacia fuera. Mantén el pecho erguido.",
+   "Lleva la cadera hacia atrás y hacia abajo. Flexiona las rodillas hasta que los muslos queden aproximadamente paralelos al suelo.",
+   "Empuja con toda la planta de los pies para incorporarte. Mantén el pecho erguido y la barra en una trayectoria vertical.",
+   "Extiende por completo la cadera y las rodillas. Recupera la respiración y activa de nuevo el core antes de repetir con control."
+  ]
+ },
+ "barbell-romanian-deadlift": {
+  "name": "Peso muerto rumano con barra",
+  "instructions": [
+   "Coloca la barra sobre la línea de los cordones con los pies al ancho de la cadera.",
+   "Agarra la barra con las manos justo por fuera de la cadera e incorpórate hasta extender la cadera y las rodillas.",
+   "Eleva el pecho, lleva las escápulas hacia atrás y activa los abdominales.",
+   "Lleva la cadera hacia atrás y baja la barra por delante de las piernas.",
+   "Detente al llegar al límite de estiramiento de los isquiotibiales. Mantén una ligera flexión de rodillas.",
+   "Presiona los pies contra el suelo y extiende la cadera hasta quedar erguido."
+  ]
+ },
+ "machine-leg-press": {
+  "name": "Prensa de piernas en máquina",
+  "instructions": [
+   "Siéntate con toda la espalda contra el respaldo y los pies en la plataforma al ancho de los hombros.",
+   "Suelta los seguros y agarra las asas laterales para mantener el torso y la cadera en su sitio.",
+   "Baja la plataforma hacia ti en 2 a 3 segundos hasta flexionar las rodillas unos 90°.",
+   "Mantén la zona lumbar contra el respaldo y las rodillas alineadas con los dedos de los pies.",
+   "Empuja la plataforma hacia arriba con los talones y la parte media de los pies.",
+   "Detente justo antes de bloquear las rodillas. Controla la siguiente bajada sin dejar que el trineo descanse."
+  ]
+ },
+ "lying-leg-curl": {
+  "name": "Curl femoral tumbado en máquina",
+  "instructions": [
+   "Ajusta la máquina a tu altura y coloca el rodillo justo por encima de los talones.",
+   "Túmbate boca abajo con la cadera y los muslos en el apoyo principal y las rodillas cerca del borde. Apoya los antebrazos en la almohadilla delantera.",
+   "Coloca los pies por debajo del rodillo y sujeta las asas.",
+   "Activa los abdominales y presiona la cadera contra el banco.",
+   "Contrae los isquiotibiales para acercar los talones a los glúteos.",
+   "Haz una pausa arriba y baja despacio hasta que las rodillas queden casi extendidas."
+  ]
+ },
+ "machine-leg-extension": {
+  "name": "Extensión de cuádriceps en máquina",
+  "instructions": [
+   "Siéntate en la máquina y ajusta el respaldo para que las rodillas queden alineadas con el eje de giro de la máquina.",
+   "Coloca las espinillas detrás del rodillo acolchado, con el rodillo justo por encima del tobillo, no sobre el pie.",
+   "Agarra las asas laterales, activa el core y apoya bien la espalda en el respaldo.",
+   "Extiende las rodillas de forma fluida hasta que las piernas queden rectas y contrae con fuerza los cuádriceps arriba.",
+   "Mantén la extensión un instante, con las puntas de los pies tiradas hacia las espinillas para activar al máximo los cuádriceps.",
+   "Baja el rodillo despacio, en 2 a 3 segundos, hasta el inicio, sin dejar que la pila de placas golpee."
+  ]
+ },
+ "machine-hip-thrust": {
+  "name": "Hip thrust en máquina",
+  "instructions": [
+   "Ajusta el asiento y la barra acolchada hasta que el apoyo quede sobre la cadera y por debajo del abdomen.",
+   "Siéntate con la espalda apoyada en el respaldo y los pies sobre la plataforma.",
+   "Coloca los pies de modo que las tibias queden verticales al llegar arriba.",
+   "Baja las costillas. Contrae los glúteos para elevar la cadera.",
+   "Detente cuando el torso y los muslos formen una línea recta. Mantén la posición un instante.",
+   "Baja con control hasta la posición inicial y repite."
+  ]
+ },
+ "leg-press-calf-raise": {
+  "name": "Elevación de talones en prensa de piernas",
+  "instructions": [
+   "Carga la prensa con un peso que puedas controlar en un recorrido de tobillo cómodo y siéntate.",
+   "Ajusta el asiento para que la cadera quede abajo y la zona lumbar apoyada en el respaldo.",
+   "Con el asiento en reposo, coloca la parte delantera de los pies a la anchura de los hombros en el borde inferior de la plataforma, con los talones libres.",
+   "Sujeta las asas laterales y empuja el asiento hacia atrás hasta tener las piernas casi rectas, con una ligera flexión de rodillas.",
+   "Mantén fija la parte delantera de los pies y baja un poco los talones hasta un estiramiento cómodo de la pantorrilla, sin rebotar.",
+   "Empuja contra la plataforma fija extendiendo los tobillos para alejar el asiento y el respaldo, haz una pausa arriba y repite hasta completar las repeticiones previstas."
+  ]
+ },
+ "dumbbell-goblet-squat": {
+  "name": "Sentadilla goblet con mancuerna",
+  "instructions": [
+   "Ponte de pie con los pies al ancho de los hombros y las puntas ligeramente hacia fuera. Sostén una mancuerna en vertical frente al pecho.",
+   "Sujeta el extremo superior de la mancuerna con ambas manos y mantén los codos debajo de la carga.",
+   "Activa el core y alinea las costillas sobre la pelvis. Dirige la mirada al frente.",
+   "Lleva la cadera hacia atrás y abajo. Mantén las rodillas en la dirección de las puntas de los pies.",
+   "Baja hasta que los muslos queden paralelos al suelo o un poco más abajo, si mantienes la postura. Conserva el pecho erguido y los codos por dentro de las rodillas.",
+   "Presiona con toda la planta del pie para ponerte de pie. Termina con la cadera y las rodillas extendidas."
+  ]
+ },
+ "dumbbell-stiff-leg-deadlift": {
+  "name": "Peso muerto con piernas rígidas y mancuernas",
+  "instructions": [
+   "Ponte de pie con los pies al ancho de la cadera y una mancuerna en cada mano a los lados de los muslos.",
+   "Activa los abdominales, eleva el pecho y desbloquea apenas las rodillas.",
+   "Inclínate desde la cadera y baja las mancuernas junto a las piernas.",
+   "Baja hasta sentir tensión en los isquiotibiales sin redondear la zona lumbar.",
+   "Lleva la cadera hacia delante para incorporarte y contrae los glúteos al final.",
+   "Vuelve a activar el tronco y repite con las mancuernas cerca del cuerpo."
+  ],
+  "pair": true
+ },
+ "dumbbell-goblet-reverse-lunge": {
+  "name": "Zancada inversa con mancuerna en posición goblet",
+  "instructions": [
+   "Sostén una mancuerna en vertical frente al pecho. Sujeta el extremo superior con ambas manos y acerca los codos al cuerpo.",
+   "Ponte de pie con los pies al ancho de las caderas y reparte el peso sobre la parte media de ambos pies.",
+   "Da un paso largo hacia atrás en línea recta y apoya suavemente la parte delantera de ese pie.",
+   "Baja en vertical hasta que la rodilla trasera quede justo por encima del suelo y la tibia delantera esté casi vertical.",
+   "Haz una pausa breve abajo. Mantén el pecho erguido y todo el pie delantero apoyado.",
+   "Empuja con el pie delantero para volver a juntar los pies. Completa las repeticiones de ese lado antes de cambiar de pierna."
+  ]
+ },
+ "single-leg-standing-calf-raise": {
+  "name": "Elevación de talones de pie a una pierna con mancuernas",
+  "instructions": [
+   "Ponte sobre un pie en un suelo plano, con una mancuerna en cada mano a los costados.",
+   "Flexiona la rodilla libre y mantén ese pie elevado detrás de ti, con ambos brazos a los costados.",
+   "Estira la rodilla de apoyo y mantenla recta durante toda la serie.",
+   "Baja el talón de apoyo con control hasta que toque ligeramente el suelo.",
+   "Empuja con la parte delantera del pie para subir el talón tan alto como puedas controlar.",
+   "Haz una pausa arriba, baja con control y repite antes de cambiar de lado."
+  ],
+  "pair": true
+ },
+ "band-squat": {
+  "name": "Sentadilla con banda elástica",
+  "instructions": [
+   "Coloca una banda elástica cerrada alrededor de las piernas, justo por encima de las rodillas.",
+   "Ponte de pie con los pies aproximadamente al ancho de los hombros y las puntas ligeramente hacia fuera.",
+   "Activa los abdominales, mantén el pecho erguido y lleva los brazos al frente.",
+   "Lleva la cadera hacia atrás y flexiona las rodillas. Empuja hacia fuera contra la banda.",
+   "Baja hasta que los muslos queden aproximadamente paralelos al suelo.",
+   "Empuja con toda la planta de los pies para incorporarte y repite."
+  ]
+ },
+ "band-romanian-deadlift": {
+  "name": "Peso muerto rumano con banda elástica",
+  "instructions": [
+   "Pisa el centro de la banda con los pies al ancho de las caderas. Sujeta un asa en cada mano a la altura de los muslos.",
+   "Flexiona ligeramente las rodillas. Mantén la columna neutra y el pecho erguido.",
+   "Lleva las caderas hacia atrás. Deja que las asas bajen por delante de los muslos hasta la altura de las rodillas, con los brazos extendidos.",
+   "Detén el descenso cuando notes un estiramiento claro en los isquiotibiales. Busca tensión antes que profundidad.",
+   "Lleva las caderas hacia delante para volver a ponerte de pie. Contrae los glúteos al final.",
+   "Haz de 10 a 12 repeticiones. Da prioridad a la bisagra de cadera sobre la tensión de la banda."
+  ]
+ },
+ "bodyweight-squat": {
+  "name": "Sentadilla sin carga",
+  "instructions": [
+   "Ponte de pie con los pies a la anchura de los hombros y las puntas ligeramente hacia fuera.",
+   "Activa el core, eleva el pecho y junta las manos delante de la parte alta del pecho con los codos flexionados.",
+   "Lleva las caderas hacia atrás y abajo como si fueras a sentarte. Mantén el peso sobre los talones.",
+   "Baja hasta que los muslos queden paralelos al suelo o un poco por debajo. Mantén las rodillas en la dirección de los dedos de los pies.",
+   "Mantén el pecho elevado y la columna neutra durante todo el descenso, también al llegar abajo.",
+   "Empuja el suelo con los talones para volver a ponerte de pie. Contrae los glúteos al terminar."
+  ]
+ },
+ "single-leg-glute-bridge": {
+  "name": "Puente de glúteo a una pierna",
+  "instructions": [
+   "Túmbate boca arriba con ambas rodillas flexionadas y los pies apoyados en el suelo al ancho de las caderas.",
+   "Eleva una pierna y mantenla en el aire con la pelvis nivelada.",
+   "Activa el core y presiona el talón de apoyo contra el suelo.",
+   "Eleva la cadera hasta alinear los hombros, la cadera y la rodilla de la pierna de apoyo.",
+   "Haz una pausa arriba y contrae el glúteo de apoyo sin arquear la zona lumbar.",
+   "Baja la cadera de forma controlada hasta dejarla justo por encima del suelo. Completa las repeticiones antes de cambiar de lado."
+  ]
+ },
+ "bodyweight-reverse-lunge": {
+  "name": "Zancada inversa",
+  "instructions": [
+   "Ponte de pie con los pies al ancho de la cadera y las manos sobre la cadera o frente al pecho.",
+   "Da un paso largo hacia atrás y apoya suavemente el antepié de la pierna posterior.",
+   "Flexiona ambas rodillas para acercar la de atrás al suelo. Deja que la rodilla delantera avance sobre el pie hasta donde te resulte cómodo y mantén toda la planta apoyada.",
+   "Baja hasta que la rodilla posterior quede justo por encima del suelo y el muslo delantero esté casi paralelo al suelo.",
+   "Empuja con el talón delantero para volver a la posición de pie.",
+   "Completa las repeticiones indicadas con la misma pierna. Cambia de lado manteniendo la técnica."
+  ]
+ },
  "glute-bridge": {
   "name": "Puente de glúteo",
   "instructions": [
@@ -261,6 +973,83 @@
    "Presiona con los talones y contrae los glúteos para elevar la cadera.",
    "Detente al alinear rodillas, cadera y hombros. Mantén la posición un instante.",
    "Baja la cadera al suelo de forma controlada y repite."
+  ]
+ },
+ "kneeling-cable-crunch": {
+  "name": "Crunch de rodillas en polea",
+  "instructions": [
+   "Coloca una cuerda en la polea alta y selecciona una carga que puedas controlar durante 10 a 15 repeticiones.",
+   "Arrodíllate a unos 60 cm de la torre y sujeta los extremos de la cuerda a los lados de la cabeza.",
+   "Coloca las caderas sobre las rodillas y tensa el cable hasta sentir el trabajo abdominal.",
+   "Acerca las costillas a la pelvis y redondea la columna. Mantén los codos fijos.",
+   "Haz una pausa al final del recorrido y contrae con fuerza los abdominales.",
+   "Vuelve con control a la posición inicial sin dejar que el bloque de pesas vuelva a apoyarse."
+  ]
+ },
+ "machine-crunch": {
+  "name": "Crunch en máquina",
+  "instructions": [
+   "Ajusta el asiento para que la espalda repose contra el respaldo y alcances las empuñaduras superiores.",
+   "Sujeta las empuñaduras con ambas manos y apoya la parte baja de las piernas contra el rodillo acolchado. Mantén los pies en el aire.",
+   "Tensa el core y acerca las costillas a la cadera con una contracción de los abdominales.",
+   "Haz una pausa breve al final de la flexión y contrae bien los abdominales antes de volver.",
+   "Regresa a la posición inicial en 2 a 3 segundos. Mantén la tensión abdominal durante todo el recorrido.",
+   "Completa de 10 a 15 repeticiones controladas. Evita que el bloque de pesas golpee al final de cada repetición."
+  ]
+ },
+ "hanging-knee-raises": {
+  "name": "Elevación de rodillas colgando",
+  "instructions": [
+   "Cuélgate de una barra de dominadas con las manos a la anchura de los hombros y los brazos extendidos por encima de la cabeza.",
+   "Activa los hombros llevándolos un poco hacia abajo y atrás para estabilizar el cuerpo.",
+   "Flexiona las rodillas y llévalas hacia el pecho girando la pelvis hacia atrás.",
+   "Contrae con fuerza los abdominales arriba, con las rodillas elevadas y la pelvis en retroversión.",
+   "Baja las piernas en 2 a 3 segundos hasta quedar colgado de nuevo con las piernas extendidas.",
+   "Repite sin balancearte. Si hace falta, espera a que el cuerpo quede quieto entre repeticiones."
+  ]
+ },
+ "front-plank": {
+  "name": "Plancha frontal sobre antebrazos",
+  "instructions": [
+   "Túmbate boca abajo con los codos justo debajo de los hombros y las palmas apoyadas en el suelo.",
+   "Apoya las puntas de los pies y separa los pies aproximadamente a la anchura de las caderas.",
+   "Contrae los abdominales y los glúteos para mantener firme el tronco.",
+   "Empuja el suelo con los antebrazos y las puntas de los pies para despegar las caderas y las rodillas.",
+   "Mantén la línea recta de la cabeza a los talones y respira con regularidad. Alarga el cuello y mantén las costillas bajas.",
+   "Apoya las rodillas y las caderas en el suelo con control al terminar la serie."
+  ]
+ },
+ "crunches": {
+  "name": "Crunch",
+  "instructions": [
+   "Túmbate boca arriba con las rodillas flexionadas y los pies planos en el suelo. Deja los talones a unos 30 cm de las caderas.",
+   "Coloca las manos detrás de la cabeza y abre los codos.",
+   "Presiona suavemente la zona lumbar contra el suelo y activa los abdominales.",
+   "Exhala y acerca las costillas a la pelvis hasta despegar los omóplatos de la colchoneta.",
+   "Haz una pausa con la zona lumbar aún en contacto con el suelo.",
+   "Inhala y baja con control sin dejar caer la cabeza entre repeticiones."
+  ]
+ },
+ "lying-straight-leg-raise": {
+  "name": "Elevación de piernas rectas boca arriba",
+  "instructions": [
+   "Túmbate boca arriba con las piernas rectas y juntas, los brazos a los lados y las palmas hacia abajo.",
+   "Apoya la cabeza y los hombros en el suelo y activa los abdominales para mantener la pelvis estable.",
+   "Lleva las puntas de los pies hacia las espinillas y levanta los talones unos centímetros del suelo.",
+   "Eleva ambas piernas juntas sin flexionar las rodillas hasta colocarlas en vertical sobre las caderas.",
+   "Baja las piernas juntas con control y mantén quietos el tronco y los brazos.",
+   "Termina con los talones justo por encima del suelo y los abdominales activos antes de la siguiente repetición."
+  ]
+ },
+ "dead-bug": {
+  "name": "Dead bug",
+  "instructions": [
+   "Túmbate boca arriba en una colchoneta con los brazos extendidos hacia el techo.",
+   "Eleva los pies hasta flexionar las caderas y las rodillas a 90°.",
+   "Presiona suavemente la zona lumbar contra el suelo y activa los abdominales.",
+   "Exhala y baja un brazo por encima de la cabeza al tiempo que extiendes la pierna contraria hacia el suelo.",
+   "Detén la bajada justo antes de tocar el suelo, con la zona lumbar apoyada. Inhala y vuelve al inicio.",
+   "Repite con el otro brazo y la otra pierna. Alterna hasta completar las repeticiones indicadas."
   ]
  }
 }

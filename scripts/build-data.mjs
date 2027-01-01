@@ -10,11 +10,13 @@ if (!clone) throw new Error('Falta la ruta del clon');
 const show = (path) => execFileSync('git', ['-C', clone, 'show', `${COMMIT}:${path}`], { maxBuffer: 64 * 1024 * 1024 });
 
 const es = JSON.parse(show('data/i18n/es.json')).exercises;
+const data = new Map(JSON.parse(show('data/exercises.json')).map((e) => [e.slug, e]));
 const texts = {};
 const videos = {};
 for (const slug of allSlugs()) {
   if (!es[slug]) throw new Error(`Sin textos: ${slug}`);
   texts[slug] = { name: es[slug].name, instructions: es[slug].instructions };
+  if (data.get(slug).equipment.includes('Dumbbell') && data.get(slug).implementsNeeded === 2) texts[slug].pair = true;
   videos[slug] = show(`videos/${slug}.mp4`).toString('base64');
 }
 const root = new URL('..', import.meta.url);

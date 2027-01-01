@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { withApp, setup, settled } from './helpers.mjs';
+import { withApp, setup, settled, choose, begin } from './helpers.mjs';
 
 const button = (p, name) => p.getByRole('button', { name, exact: true });
 const see = (p, text) => p.getByText(text, { exact: false }).first().waitFor();
@@ -36,7 +36,8 @@ const cases = {
       };
     });
     await setup(p);
-    await button(p, 'Empezar').click();
+    await choose(p, 'Push');
+    await begin(p);
     await p.evaluate(() => { window.mode = 'drop'; });
     await logSet(p, 1);
     assert.equal((await read(p)).active.items[0].sets.length, 1);
@@ -52,7 +53,8 @@ const cases = {
     const b = await a.context().newPage();
     await b.clock.install({ time: new Date('2027-01-04T12:00:00-08:00') });
     await b.goto(url);
-    await button(b, 'Empezar').click();
+    await choose(b, 'Push');
+    await begin(b);
     await logSet(b, 1);
     await a.getByLabel('Agua en vez de refresco').click();
     await see(a, 'otra ventana');
@@ -66,13 +68,15 @@ const cases = {
   async 'tras descartar se empieza por el primer ejercicio'({ open }) {
     const p = await open('2027-01-04');
     await setup(p);
-    await button(p, 'Empezar').click();
+    await choose(p, 'Push');
+    await begin(p);
     await button(p, 'Siguiente').click();
     await button(p, 'Siguiente').click();
     p.once('dialog', (d) => d.accept());
     await button(p, 'Descartar entreno').click();
-    await button(p, 'Empezar').click();
-    await see(p, 'ejercicio 1 de 4');
+    await choose(p, 'Push');
+    await begin(p);
+    await see(p, 'ejercicio 1 de 5');
   },
   async 'el peso corporal usa la fecha en que se guarda'({ open }) {
     const p = await open('2027-01-10');
@@ -99,11 +103,12 @@ const cases = {
   },
   async 'un entreno adelantado termina en «Hecho por hoy»'({ open }) {
     const p = await open('2027-01-05');
-    await setup(p);
-    await button(p, 'Adelantar pesas A').click();
-    await button(p, 'Empezar').click();
+    await setup(p, { Martes: 'long' });
+    await button(p, 'Entrenar hoy').click();
+    await choose(p, 'Push');
+    await begin(p);
     await logSet(p, 1);
-    for (let i = 0; i < 3; i += 1) await button(p, 'Siguiente').click();
+    for (let i = 0; i < 4; i += 1) await button(p, 'Siguiente').click();
     await button(p, 'Terminar entreno').click();
     await p.getByRole('heading', { name: 'Hecho por hoy' }).waitFor();
   },

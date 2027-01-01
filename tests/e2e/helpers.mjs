@@ -14,7 +14,7 @@ export async function withApp(fn) {
   const browser = await load().chromium.launch();
   const errors = [];
   const open = async (date, options = {}) => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'America/Los_Angeles', locale: 'es-ES', acceptDownloads: true, ...options });
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1, timezoneId: 'America/Los_Angeles', locale: 'es-ES', acceptDownloads: true, ...options });
     const page = await context.newPage();
     page.setDefaultTimeout(5000);
     page.on('pageerror', (e) => errors.push(e.message));
@@ -37,8 +37,14 @@ export async function withApp(fn) {
   }
 }
 
-export const setup = async (page) => {
-  await page.getByRole('button', { name: 'Listo' }).click();
+const click = (page, name) => page.getByRole('button', { name, exact: true }).click();
+
+// Pasa la bienvenida rápido. `days` cambia el tipo de algunos días.
+export const setup = async (page, days = {}) => {
+  for (const [day, type] of Object.entries(days)) await page.getByLabel(day, { exact: true }).selectOption(type);
+  await click(page, 'Siguiente');
+  await click(page, 'Ahora no');
+  await click(page, 'Saltar favoritos');
   await page.getByRole('navigation').waitFor();
 };
 export const settled = (page) => page.waitForFunction(() => document.body.ariaBusy !== 'true');
@@ -47,6 +53,12 @@ export const goTo = async (page, date) => {
   await page.clock.setSystemTime(new Date(`${date}T12:00:00-08:00`));
   await page.reload();
 };
+export const choose = async (page, type) => {
+  await page.getByRole('button', { name: new RegExp(`^${type}`) }).click();
+  await page.getByRole('heading', { name: type, exact: true, level: 2 }).waitFor();
+};
+export const begin = (page) => page.getByRole('button', { name: /^Empezar con/ }).click();
+export const MY_WEEK = { Lunes: 'late', Martes: 'long', Viernes: 'late', Sábado: 'long', Domingo: 'long' };
 export const offlineReady = (page) => page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
 export const noOverflow = async (page, where) => {
   const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

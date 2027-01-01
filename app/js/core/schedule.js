@@ -1,10 +1,13 @@
+import { sameWeek } from './progress.js';
+
 const DAY = 86400000;
 const weekday = (date) => new Date(`${date}T00:00:00Z`).getUTCDay();
 const dayBefore = (date) => new Date(Date.parse(date) - DAY).toISOString().slice(0, 10);
 
+// Alterna push y pull. La pierna no cuenta ni se sugiere nunca.
 export const nextType = (state) => {
-  const last = state.sessions.filter((s) => s.kind === 'full').at(-1);
-  return last?.type === 'A' ? 'B' : 'A';
+  const last = state.sessions.filter((s) => s.kind === 'full' && ['push', 'pull'].includes(s.type)).at(-1);
+  return last ? (last.type === 'push' ? 'pull' : 'push') : null;
 };
 
 const goalsFor = (goals, long) => {
@@ -15,9 +18,10 @@ const goalsFor = (goals, long) => {
 };
 
 export const todayPlan = (state, date) => {
-  const { liftDays, walkDays, longDays } = state.settings;
+  const { liftDays, walkDays, dayTypes } = state.settings;
   const day = weekday(date);
-  const long = longDays.includes(day);
+  const long = dayTypes[day] === 'long';
+  const weighDay = dayTypes[day] === 'free' || (!dayTypes.includes('free') && !long);
   const lifted = (d) => state.sessions.some((s) => s.kind === 'full' && s.date === d);
   return {
     kind: liftDays.includes(day) ? 'lift' : walkDays.includes(day) ? 'walk' : 'rest',
@@ -25,6 +29,7 @@ export const todayPlan = (state, date) => {
     next: nextType(state),
     liftedYesterday: lifted(dayBefore(date)),
     doneToday: state.sessions.some((s) => s.date === date),
+    weigh: weighDay && Boolean(state.profile.start) && !state.bodyWeights.some((w) => sameWeek(w.date, date)),
     goals: goalsFor(state.goals, long),
   };
 };

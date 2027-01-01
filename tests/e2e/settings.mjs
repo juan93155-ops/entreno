@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { withApp, setup, settled, goTo, offlineReady, noOverflow, shot } from './helpers.mjs';
+import { withApp, setup, choose, begin, settled, goTo, offlineReady, noOverflow, shot } from './helpers.mjs';
 
 await withApp(async ({ open }) => {
   const page = await open('2027-01-04');
@@ -10,7 +10,8 @@ await withApp(async ({ open }) => {
   const see = (text) => p.getByText(text, { exact: false }).first().waitFor();
   const file = (name, text) => ({ name, mimeType: 'application/json', buffer: Buffer.from(text) });
   const train = async (kg, reps) => {
-    await button('Empezar').click();
+    await choose(p, 'Push');
+    await begin(p);
     await p.getByLabel('Peso', { exact: false }).waitFor();
     for (let i = 1; i <= 3; i += 1) {
       await p.getByLabel('Peso', { exact: false }).fill(kg);
@@ -18,7 +19,7 @@ await withApp(async ({ open }) => {
       await button('Guardar serie').click();
       await p.waitForFunction((n) => document.querySelectorAll('.sets li').length === n, i);
     }
-    for (let i = 0; i < 3; i += 1) await button('Siguiente').click();
+    for (let i = 0; i < 4; i += 1) await button('Siguiente').click();
     await button('Terminar entreno').click();
     await heading('Hecho por hoy');
   };
@@ -34,7 +35,7 @@ await withApp(async ({ open }) => {
   await page.evaluate(() => {
     window.realPut = IDBObjectStore.prototype.put;
     let n = 0;
-    IDBObjectStore.prototype.put = function put(...a) { n += 1; if (n > 2) throw new DOMException('lleno', 'QuotaExceededError'); return window.realPut.apply(this, a); };
+    IDBObjectStore.prototype.put = function put(...a) { n += 1; if (n > 4) throw new DOMException('lleno', 'QuotaExceededError'); return window.realPut.apply(this, a); };
   });
   await page.getByLabel('Cargar videos').setInputFiles(file('v.json', pack));
   await see('No hay espacio suficiente en el teléfono');
@@ -45,13 +46,14 @@ await withApp(async ({ open }) => {
   await button('Ajustes').click();
   await see('Aún no hay videos');
   await page.getByLabel('Cargar videos').setInputFiles(file('v.json', pack));
-  await see('24 videos guardados');
+  await see('94 videos guardados');
   await offlineReady(page);
   await settled(page);
   await page.reload();
   await page.context().setOffline(true);
   await goTo(page, '2027-01-06');
-  await button('Empezar').click();
+  await choose(page, 'Pull');
+  await begin(page);
   await page.waitForFunction(() => { const v = document.querySelector('video'); return v && v.readyState >= 2 && !v.error && v.currentTime > 0; });
   await button('Salir').click();
 
@@ -59,14 +61,31 @@ await withApp(async ({ open }) => {
   await button('Ajustes').click();
   await noOverflow(page, 'ajustes');
   await shot(page, 'ajustes');
-  await page.getByLabel('Días de pesas: Martes').check();
+  await page.getByLabel('Martes', { exact: true }).selectOption('long');
+  await see('Te propongo pesas: lunes, miércoles, viernes');
+  await page.getByLabel('Enlace de Spotify').fill('https://malo.com/x');
+  await button('Guardar música').click();
+  await see('Pega un enlace de Spotify');
+  await page.getByLabel('Enlace de Spotify').fill('https://open.spotify.com/playlist/abc');
+  await button('Guardar música').click();
+  await see('Verás «Abrir mi música»');
+  await page.getByText('Pecho', { exact: true }).click();
+  await page.getByLabel('Aperturas de pecho en polea').check();
+  await see('Pecho (1)');
   await page.getByLabel('Meta 1', { exact: true }).fill('Verdura en la cena');
   await page.getByLabel('Meta 1', { exact: true }).blur();
   await button('Añadir meta').click();
   await page.getByLabel('Meta 4', { exact: true }).waitFor();
   await page.getByLabel('Libras').check();
+  await page.getByLabel('Altura, pies').fill('5');
+  await page.getByLabel('Altura, pulgadas').fill('9');
+  await button('Guardar medidas').click();
+  await see('Guardado');
   await button('Hoy').click();
   await see('Verdura en la cena');
+  await button('Continuar').click();
+  assert.equal(await page.getByRole('link', { name: 'Abrir mi música' }).getAttribute('href'), 'https://open.spotify.com/playlist/abc');
+  await button('Salir').click();
   await button('Progreso').click();
   await page.getByLabel('Ejercicio').waitFor();
   await see('88 lb');
@@ -100,7 +119,7 @@ await withApp(async ({ open }) => {
   assert.deepEqual(await read(p), original);
 
   // El aumento editado se usa, y el respaldo se recuerda al mes
-  assert.ok(Math.abs(original.increments['barbell-squat'] - 2.5 * 0.45359237) < 1e-9);
+  assert.ok(Math.abs(original.increments['barbell-bench-press'] - 2.5 * 0.45359237) < 1e-9);
   p = page;
   await page.context().setOffline(false);
   await goTo(page, '2027-02-10');
