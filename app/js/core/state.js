@@ -28,6 +28,7 @@ export const initialState = () => ({
   counts: { ...DEFAULT_COUNTS },
   equipment: Object.fromEntries(MUSCLE_IDS.map((m) => [m, 'gym'])),
   increments: {},
+  // Comida: sin pantalla por ahora. Se guarda para no perder lo ya anotado.
   goals: [
     { id: 'proteina', text: 'Proteína en cada comida', longOnly: false },
     { id: 'agua', text: 'Agua en vez de refresco', longOnly: false },
@@ -73,10 +74,6 @@ const pad = (n) => String(n).padStart(2, '0');
 export const localDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
 const toggle = (list, value) => (list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);
-
-export const toggleGoal = (state, date, id) => ({
-  ...state, foodLog: { ...state.foodLog, [date]: toggle(state.foodLog[date] ?? [], id) },
-});
 
 export const toggleWalk = (state, date) => ({ ...state, walks: toggle(state.walks, date) });
 

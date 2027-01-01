@@ -56,14 +56,18 @@ const cases = {
     await choose(b, 'Push');
     await begin(b);
     await logSet(b, 1);
-    await a.getByLabel('Agua en vez de refresco').click();
+    await button(a, 'Ajustes').click();
+    await a.getByLabel('Tengo una lesión').click();
     await see(a, 'otra ventana');
+    await button(a, 'Hoy').click();
     await see(a, 'Llevas 1 serie guardada');
     assert.equal((await read(a)).active.items[0].sets.length, 1);
-    await a.getByLabel('Agua en vez de refresco').check();
+    await button(a, 'Ajustes').click();
+    await a.getByLabel('Tengo una lesión').check();
+    await settled(a);
     await show(b);
     await logSet(b, 2);
-    assert.deepEqual((await read(b)).foodLog['2027-01-04'], ['agua']);
+    assert.deepEqual((await read(b)).settings.injury, true);
   },
   async 'tras descartar se empieza por el primer ejercicio'({ open }) {
     const p = await open('2027-01-04');
@@ -91,15 +95,16 @@ const cases = {
   async 'editar un texto no se come el siguiente toque'({ open }) {
     const p = await open('2027-01-04');
     await setup(p);
-    await button(p, 'Ajustes').click();
-    await p.getByLabel('Meta 1', { exact: true }).fill('Verdura');
-    await button(p, 'Añadir meta').click();
-    await p.getByLabel('Meta 4', { exact: true }).waitFor();
-    assert.equal(await p.getByLabel('Meta 1', { exact: true }).inputValue(), 'Verdura');
-    await p.getByLabel('Meta 2', { exact: true }).fill('Fruta');
+    await choose(p, 'Push');
+    await begin(p);
+    await logSet(p, 1);
+    for (let i = 0; i < 4; i += 1) await button(p, 'Siguiente').click();
+    await button(p, 'Terminar entreno').click();
+    await button(p, 'Progreso').click();
+    await p.getByLabel('Cuánto sube', { exact: false }).fill('5');
     await button(p, 'Hoy').click();
-    await see(p, 'Verdura');
-    await see(p, 'Fruta');
+    await p.getByRole('heading', { name: 'Hecho por hoy' }).waitFor();
+    assert.equal((await read(p)).increments['barbell-bench-press'], 5);
   },
   async 'un entreno adelantado termina en «Hecho por hoy»'({ open }) {
     const p = await open('2027-01-05');

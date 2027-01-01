@@ -45,8 +45,9 @@ await withApp(async ({ open }) => {
   await shot(page, '3-meta');
   await button('Siguiente').click();
   await heading('Tus favoritos: pecho');
-  await page.getByLabel('Aperturas de pecho en polea').check();
-  await page.getByLabel('Press de banca inclinado con mancuernas').check();
+  // Dos toques en el mismo instante: ninguno se pierde.
+  await page.evaluate(() => { for (const s of ['cable-pec-fly', 'dumbbell-incline-bench-press']) document.querySelector(`[data-key="fav-${s}"]`).click(); });
+  for (const f of ['Aperturas de pecho en polea', 'Press de banca inclinado con mancuernas']) assert.equal(await page.getByLabel(f).isChecked(), true);
   await noOverflow(page, 'favoritos');
   await shot(page, '4-favoritos');
   for (const m of ['hombro', 'tríceps', 'espalda', 'bíceps', 'pierna']) { await button('Siguiente').click(); await heading(`Tus favoritos: ${m}`); }
@@ -75,15 +76,9 @@ await withApp(async ({ open }) => {
   await page.getByRole('button', { name: /^Push/ }).click();
   await see('Empezar con 6 ejercicios');
 
-  // Dos toques en el mismo instante: ninguno se pierde.
-  await page.evaluate(() => { for (const id of ['proteina', 'agua']) document.querySelector(`[data-key="goal-${id}"]`).click(); });
-  await settled(page);
-  await page.reload();
-  for (const g of ['Agua en vez de refresco', 'Proteína en cada comida']) assert.equal(await page.getByLabel(g).isChecked(), true);
-
   await goTo(page, '2027-01-05');
   await heading('Descanso');
-  await see('En el restaurante: plato con proteína y verdura');
+  assert.equal(await page.getByText(/comida|proteína|restaurante/i).count(), 0);
   await button('Entrenar hoy').click();
   await heading('¿Qué quieres entrenar hoy?');
 

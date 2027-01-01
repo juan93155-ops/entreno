@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { initialState, localDate, toggleGoal, toggleWalk } from '../../app/js/core/state.js';
+import { initialState, localDate, toggleWalk } from '../../app/js/core/state.js';
 import { todayPlan, completedDays } from '../../app/js/core/schedule.js';
 import { startSession, logSet, finishSession, discardSession } from '../../app/js/core/session.js';
 
@@ -61,24 +61,10 @@ test('recuerda el peso en días libres, una vez por semana y solo si ya hay medi
   assert.equal(todayPlan(s, '2027-01-12').weigh, false);
 });
 
-test('muestra como máximo dos metas y la del restaurante en turno largo', () => {
-  const texts = (d) => todayPlan(week(), d).goals.map((g) => g.text);
-  assert.deepEqual(texts('2027-01-04'), ['Proteína en cada comida', 'Agua en vez de refresco']);
-  assert.deepEqual(texts('2027-01-05'), ['En el restaurante: plato con proteína y verdura', 'Agua en vez de refresco']);
-});
-
 test('cuenta días distintos con pesas, sesión corta o caminata', () => {
   let s = done(done(week(), '2027-01-04'), '2027-01-04', 'push', 'short');
   s = toggleWalk(toggleWalk(toggleWalk(s, '2027-01-07'), '2027-01-08'), '2027-01-08');
   assert.equal(completedDays(s), 2);
-});
-
-test('marcar una meta se puede deshacer y no modifica el estado anterior', () => {
-  const a = week();
-  const b = toggleGoal(a, '2027-01-04', 'agua');
-  assert.deepEqual(a.foodLog, {});
-  assert.deepEqual(b.foodLog['2027-01-04'], ['agua']);
-  assert.deepEqual(toggleGoal(b, '2027-01-04', 'agua').foodLog['2027-01-04'], []);
 });
 
 test('la fecha es la del lugar donde estás', () => {

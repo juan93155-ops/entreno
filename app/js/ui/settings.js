@@ -61,18 +61,6 @@ const backupCard = ({ state, update, current }) => {
     fileButton('Recuperar respaldo', restore));
 };
 
-const goalsCard = ({ state, update }) => {
-  const change = (id, patch, options) => update((s) => ({ ...s, goals: s.goals.map((g) => (g.id === id ? { ...g, ...patch } : g)) }), options);
-  return el('section', { class: 'card' },
-    el('h2', {}, 'Metas de comida'),
-    el('p', { class: 'muted' }, 'Cada día se muestran dos como máximo. En turno largo, primero las de restaurante.'),
-    state.goals.map((g, i) => el('div', { class: 'goal' },
-      el('input', { type: 'text', value: g.text, maxLength: 80, 'aria-label': `Meta ${i + 1}`, 'data-key': `text-${g.id}`, onchange: (e) => { const text = e.target.value.trim(); if (text) change(g.id, { text }, { repaint: false }); else e.target.value = g.text; } }),
-      check('Solo en turno largo', g.longOnly, (longOnly) => change(g.id, { longOnly }), `only-${g.id}`),
-      el('button', { class: 'quiet', 'aria-label': `Quitar meta ${i + 1}`, onclick: () => update((s) => ({ ...s, goals: s.goals.filter((x) => x.id !== g.id) })) }, 'Quitar'))),
-    el('button', { onclick: () => update((s) => ({ ...s, goals: [...s.goals, { id: crypto.randomUUID(), text: 'Nueva meta', longOnly: false }] })) }, 'Añadir meta'));
-};
-
 const measuresCard = ({ state, update }) => {
   const { settings, profile, bodyWeights } = state;
   const height = heightField(profile.heightCm, settings.unit);
@@ -127,7 +115,6 @@ export const render = (root, ctx) => {
       settings.injury && el('p', { class: 'notice' }, MEDICAL)),
     measuresCard(ctx),
     favoritesCard(ctx),
-    goalsCard(ctx),
     musicCard(ctx),
     videosCard(ctx),
     backupCard(ctx),

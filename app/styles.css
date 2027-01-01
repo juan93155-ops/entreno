@@ -142,8 +142,6 @@ details ol { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--s2); }
 .stats { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: var(--s3); }
 .stats dt { color: var(--muted); font-size: var(--t-small); }
 .stats dd { margin: 0; font-size: var(--t-title); line-height: 1.1; font-stretch: 75%; font-weight: 800; }
-.goal { display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s2); align-items: center; border-top: 1px solid var(--line); padding-top: var(--s3); }
-.goal > input { grid-column: 1 / -1; width: 100%; }
 .chart { display: block; width: 100%; touch-action: pan-y; }
 .chart text { font-size: 12px; fill: var(--muted); }
 .chart-grid { stroke: var(--line); stroke-width: 1; }

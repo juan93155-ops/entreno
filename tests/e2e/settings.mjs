@@ -57,8 +57,9 @@ await withApp(async ({ open }) => {
   await page.waitForFunction(() => { const v = document.querySelector('video'); return v && v.readyState >= 2 && !v.error && v.currentTime > 0; });
   await button('Salir').click();
 
-  // Cambios de semana, metas y unidades
+  // Cambios de semana, medidas y unidades
   await button('Ajustes').click();
+  assert.equal(await page.getByText(/comida/i).count(), 0);
   await noOverflow(page, 'ajustes');
   await shot(page, 'ajustes');
   await page.getByLabel('Martes', { exact: true }).selectOption('long');
@@ -72,17 +73,12 @@ await withApp(async ({ open }) => {
   await page.getByText('Pecho', { exact: true }).click();
   await page.getByLabel('Aperturas de pecho en polea').check();
   await see('Pecho (1)');
-  await page.getByLabel('Meta 1', { exact: true }).fill('Verdura en la cena');
-  await page.getByLabel('Meta 1', { exact: true }).blur();
-  await button('Añadir meta').click();
-  await page.getByLabel('Meta 4', { exact: true }).waitFor();
   await page.getByLabel('Libras').check();
   await page.getByLabel('Altura, pies').fill('5');
   await page.getByLabel('Altura, pulgadas').fill('9');
   await button('Guardar medidas').click();
   await see('Guardado');
   await button('Hoy').click();
-  await see('Verdura en la cena');
   await button('Continuar').click();
   assert.equal(await page.getByRole('link', { name: 'Abrir mi música' }).getAttribute('href'), 'https://open.spotify.com/playlist/abc');
   await button('Salir').click();

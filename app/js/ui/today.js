@@ -4,7 +4,7 @@ import { TYPES, MAX_COUNT, picksFor } from '../core/catalog.js';
 import { todayPlan } from '../core/schedule.js';
 import { planSession, startSession, setCount, setEquipment } from '../core/session.js';
 import { backupDue } from '../core/backup.js';
-import { toggleGoal, toggleWalk, localDate } from '../core/state.js';
+import { toggleWalk, localDate } from '../core/state.js';
 
 // Lo elegido para hoy: si se adelantan las pesas y qué tipo de sesión.
 const view = { date: null, advanced: false, type: null };
@@ -87,7 +87,7 @@ const restCard = (ctx, plan) => {
   return el('section', { class: 'card feature' },
     el('h2', {}, plan.doneToday ? 'Hecho por hoy' : walk ? 'Caminata opcional' : 'Descanso'),
     el('p', { class: 'muted' }, plan.doneToday ? (plan.next ? `La próxima vez te sugiero ${TYPE_NAMES[plan.next]}.` : 'Buen trabajo.')
-      : walk ? 'Camina a tu ritmo, lo que te apetezca.' : plan.long ? 'Turno largo. Hoy la meta es comer bien en el restaurante.' : 'Tu cuerpo se hace fuerte descansando.'),
+      : walk ? 'Camina a tu ritmo, lo que te apetezca.' : plan.long ? 'Turno largo. Hoy toca recuperar.' : 'Tu cuerpo se hace fuerte descansando.'),
     walk && check('Ya caminé', state.walks.includes(today), () => update(toggleWalk(state, today))),
     !plan.doneToday && el('button', { onclick: () => start(ctx, next, 'short') }, `Hoy solo 5 min de ${TYPE_NAMES[next]}`),
     el('button', { class: 'quiet', onclick: () => { view.advanced = true; rerender(); } }, plan.doneToday ? 'Entrenar otra vez' : 'Entrenar hoy'));
@@ -101,15 +101,10 @@ export const render = (root, ctx) => {
   const main = state.active ? activeCard(ctx)
     : !lifting ? restCard(ctx, plan)
       : view.type ? planCard(ctx) : chooseCard(ctx, plan);
-  const eaten = state.foodLog[today] ?? [];
   root.append(...[
     el('header', {}, el('h1', {}, DAYS[parseDate(today).getDay()]), el('p', { class: 'muted' }, longDate(today))),
     weekStrip(state, today),
     main,
-    el('section', { class: 'card' },
-      el('h2', {}, 'Comida'),
-      plan.goals.length ? plan.goals.map((g) => check(g.text, eaten.includes(g.id), () => update(toggleGoal(state, today, g.id)), `goal-${g.id}`))
-        : el('p', { class: 'muted' }, 'No tienes metas. Puedes añadirlas en Ajustes.')),
     plan.weigh && el('section', { class: 'card' }, el('h2', {}, 'Tu peso de la semana'), el('p', { class: 'muted' }, 'Mejor por la mañana, antes de desayunar.'), weighForm(ctx)),
     backupDue(state, today) && el('section', { class: 'card' },
       el('p', {}, 'Hace más de un mes que no guardas un respaldo de tu historial.'),

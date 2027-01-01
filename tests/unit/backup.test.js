@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { initialState, migrate, toggleGoal } from '../../app/js/core/state.js';
+import { initialState, migrate } from '../../app/js/core/state.js';
 import { startSession, logSet, finishSession } from '../../app/js/core/session.js';
 import { exportBackup, parseBackup, backupDue } from '../../app/js/core/backup.js';
 
 const used = () => {
-  let s = toggleGoal(initialState(), '2027-01-04', 'agua');
+  let s = { ...initialState(), foodLog: { ['2027-01-04']: ['agua'] } };
   s = finishSession(logSet(startSession(s, '2027-01-04', 'push', 'full'), 0, { weightKg: 20, amount: 10 }));
   s = logSet(startSession(s, '2027-01-06', 'pull', 'full'), 0, { weightKg: null, amount: 30 });
   return { ...s, bodyWeights: [{ date: '2027-01-04', kg: 80 }], increments: { 'lat-pulldown': 1 }, walks: ['2027-01-07'], favorites: { chest: ['push-up'] }, profile: { heightCm: 175, goalKg: 75, start: { date: '2027-01-04', kg: 80 } } };

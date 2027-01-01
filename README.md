@@ -1,6 +1,6 @@
 # Entreno
 
-App personal de pesas progresivas y metas de comida. Funciona en el teléfono y sin internet.
+App personal de pesas progresivas. Funciona en el teléfono y sin internet.
 
 ## Probarla en una computadora
 Necesitas Node 22 o más reciente.

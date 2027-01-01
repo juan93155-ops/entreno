@@ -10,13 +10,6 @@ export const nextType = (state) => {
   return last ? (last.type === 'push' ? 'pull' : 'push') : null;
 };
 
-const goalsFor = (goals, long) => {
-  const general = goals.filter((g) => !g.longOnly);
-  if (!long) return general.slice(0, 2);
-  const special = goals.filter((g) => g.longOnly);
-  return [...special, ...general.slice(special.length)].slice(0, 2);
-};
-
 export const todayPlan = (state, date) => {
   const { liftDays, walkDays, dayTypes } = state.settings;
   const day = weekday(date);
@@ -30,7 +23,6 @@ export const todayPlan = (state, date) => {
     liftedYesterday: lifted(dayBefore(date)),
     doneToday: state.sessions.some((s) => s.date === date),
     weigh: weighDay && Boolean(state.profile.start) && !state.bodyWeights.some((w) => sameWeek(w.date, date)),
-    goals: goalsFor(state.goals, long),
   };
 };
 
