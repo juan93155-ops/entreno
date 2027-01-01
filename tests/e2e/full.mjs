@@ -4,6 +4,7 @@ import { withApp, setup, settled, choose, begin, MY_WEEK, goTo, offlineReady, no
 
 // La app sin conexión debe incluir todos sus archivos.
 const sw = readFileSync(new URL('../../app/sw.js', import.meta.url), 'utf8');
+assert.ok(sw.includes("'fonts/archivo.woff2'"), 'falta la tipografía en sw.js');
 for (const dir of ['js', 'js/core', 'js/ui', 'icons', 'data']) {
   for (const f of readdirSync(new URL(`../../app/${dir}/`, import.meta.url))) if (f.includes('.')) assert.ok(sw.includes(`'${dir}/${f}'`), `${dir}/${f} falta en sw.js`);
 }

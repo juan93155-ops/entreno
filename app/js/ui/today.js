@@ -20,7 +20,7 @@ const weekStrip = (state, today) => {
     const done = plan.doneToday || state.walks.includes(date);
     const label = { lift: 'Pesas', walk: 'Caminata', rest: 'Descanso' }[plan.kind];
     return el('li', { class: `${plan.kind}${done ? ' done' : ''}`, 'aria-current': date === today ? 'date' : undefined, 'aria-label': `${DAYS[day]}: ${label}${done ? ', hecho' : ''}` },
-      el('span', {}, DAYS[day].slice(0, 2)), el('i', {}, done ? '✓' : ''));
+      el('span', {}, DAYS[day].slice(0, 2)), el('i', {}));
   }));
 };
 
@@ -30,7 +30,7 @@ const start = async ({ state, update, navigate, today }, type, kind) => {
   navigate('workout');
 };
 
-const chooseCard = ({ state, rerender }, plan) => el('section', { class: 'card' },
+const chooseCard = ({ state, rerender }, plan) => el('section', { class: 'card feature' },
   el('h2', {}, '¿Qué quieres entrenar hoy?'),
   plan.liftedYesterday && el('p', { class: 'notice' }, 'Ayer hiciste pesas. Si puedes, descansa hoy.'),
   state.settings.injury && el('p', { class: 'notice' }, MEDICAL),
@@ -74,7 +74,7 @@ const planCard = (ctx) => {
 
 const activeCard = ({ state, navigate }) => {
   const sets = state.active.items.reduce((n, i) => n + i.sets.length, 0);
-  return el('section', { class: 'card' },
+  return el('section', { class: 'card feature' },
     el('h2', {}, `${TYPE_NAMES[state.active.type]}${state.active.kind === 'short' ? ' de 5 minutos' : ''} a medias`),
     el('p', { class: 'muted' }, sets === 1 ? 'Llevas 1 serie guardada.' : `Llevas ${sets} series guardadas.`),
     el('button', { class: 'primary', onclick: () => navigate('workout') }, 'Continuar'));
@@ -84,7 +84,7 @@ const restCard = (ctx, plan) => {
   const { state, today, rerender, update } = ctx;
   const walk = plan.kind === 'walk';
   const next = plan.next ?? 'push';
-  return el('section', { class: 'card' },
+  return el('section', { class: 'card feature' },
     el('h2', {}, plan.doneToday ? 'Hecho por hoy' : walk ? 'Caminata opcional' : 'Descanso'),
     el('p', { class: 'muted' }, plan.doneToday ? (plan.next ? `La próxima vez te sugiero ${TYPE_NAMES[plan.next]}.` : 'Buen trabajo.')
       : walk ? 'Camina a tu ritmo, lo que te apetezca.' : plan.long ? 'Turno largo. Hoy la meta es comer bien en el restaurante.' : 'Tu cuerpo se hace fuerte descansando.'),

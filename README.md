@@ -32,4 +32,6 @@ Tu historial vive solo en el teléfono. En Ajustes > Guardar respaldo obtienes u
 - Regenerar ejercicios y videos: `node scripts/build-data.mjs <clon de hasaneyldrm/exercises-dataset>`.
 - Al cambiar cualquier archivo de `app/`, sube el número de `CACHE` en `app/sw.js`.
 
+Tipografía: Archivo, © The Archivo Project Authors, licencia SIL OFL 1.1 (`app/fonts/LICENSE.txt`).
+
 Exercise data © MoveKit (https://movekit.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).

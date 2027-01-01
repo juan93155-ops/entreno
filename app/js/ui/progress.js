@@ -59,7 +59,7 @@ export const render = (root, ctx) => {
   const days = completedDays(ctx.state);
   root.append(
     el('h1', {}, 'Progreso'),
-    el('section', { class: 'card' }, el('p', { class: 'hero' }, String(days)), el('p', { class: 'muted' }, days === 1 ? 'día cumplido' : 'días cumplidos')),
+    el('section', { class: 'card feature' }, el('p', { class: 'hero' }, String(days)), el('p', { class: 'muted' }, days === 1 ? 'día cumplido' : 'días cumplidos')),
     bodyCard(ctx),
     exerciseCard(ctx));
 };
