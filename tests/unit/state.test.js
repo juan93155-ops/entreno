@@ -47,3 +47,9 @@ test('marcar favoritos guarda el orden', () => {
   assert.deepEqual(s.favorites.chest, ['push-up', 'floor-press']);
   assert.deepEqual(toggleFavorite(s, 'chest', 'push-up').favorites.chest, ['floor-press']);
 });
+
+test('un turno de mañana deja entrenar, pero se prefieren los días libres', () => {
+  const week = (types) => proposeDays(types).liftDays;
+  assert.deepEqual(week(['long', 'early', 'long', 'early', 'long', 'early', 'long']), [1, 3, 5]);
+  assert.deepEqual(week(['long', 'early', 'free', 'long', 'long', 'long', 'long']), [2]);
+});

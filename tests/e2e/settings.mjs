@@ -62,7 +62,14 @@ await withApp(async ({ open }) => {
   assert.equal(await page.getByText(/comida/i).count(), 0);
   await noOverflow(page, 'ajustes');
   await shot(page, 'ajustes');
-  await page.getByLabel('Martes', { exact: true }).selectOption('long');
+  // Turno de mañana: se puede entrenar al salir, y se conserva al volver a abrir
+  for (const d of ['Martes', 'Jueves', 'Sábado', 'Domingo']) await page.getByLabel(d, { exact: true }).selectOption('long');
+  for (const d of ['Lunes', 'Miércoles', 'Viernes']) await page.getByLabel(d, { exact: true }).selectOption({ label: 'Entro por la mañana' });
+  await see('Te propongo pesas: lunes, miércoles, viernes');
+  await settled(page);
+  await page.reload();
+  await button('Ajustes').click();
+  assert.equal(await page.getByLabel('Lunes', { exact: true }).inputValue(), 'early');
   await see('Te propongo pesas: lunes, miércoles, viernes');
   await page.getByLabel('Enlace de Spotify').fill('https://malo.com/x');
   await button('Guardar música').click();

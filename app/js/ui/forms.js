@@ -6,7 +6,7 @@ import { recordBodyWeight } from '../core/progress.js';
 import { bmi, goalError, minGoalKg, validHeight, validWeight, weeksTo } from '../core/profile.js';
 import { parseNumber, toKg, fromKg } from '../core/units.js';
 
-const DAY_TYPES = { free: 'Libre', late: 'Entro por la tarde', long: 'Turno largo' };
+const DAY_TYPES = { free: 'Libre', early: 'Entro por la mañana', late: 'Entro por la tarde', long: 'Turno largo' };
 const names = (days) => days.length ? WEEK.filter((d) => days.includes(d)).map((d) => DAYS[d].toLowerCase()).join(', ') : 'ninguno';
 
 export const weekEditor = (settings, set) => [

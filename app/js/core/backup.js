@@ -37,7 +37,7 @@ const isState = shape({
   version: oneOf([VERSION]),
   settings: shape({
     unit: oneOf(['kg', 'lb']), liftDays: listOf(isDay), walkDays: listOf(isDay), injury: isBool, setupDone: isBool,
-    dayTypes: (v) => listOf(oneOf(['free', 'late', 'long']))(v) && v.length === 7,
+    dayTypes: (v) => listOf(oneOf(['free', 'early', 'late', 'long']))(v) && v.length === 7,
     music: orNull((v) => musicUrl(v) === v),
   }),
   profile: shape({ heightCm: orNull(isAmount), goalKg: orNull(isAmount), start: orNull(shape({ date: isDate, kg: isAmount })) }),
